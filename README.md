@@ -66,9 +66,17 @@ Or open the project in Android Studio and run the `app` configuration.
 
 ## CI
 
-- **Build Debug APK** builds the app for every pull request to `develop`.
+- **Build Debug APK** checks the docs links, runs the unit tests and builds the app for every pull
+  request to `develop`.
 - **Generate signed AAB** builds and signs the release bundle on pushes to `master`, when a
   pull request is closed, or manually.
+
+## Working with Claude Code
+
+[CLAUDE.md](CLAUDE.md) has the working rules and lists where the project's knowledge lives
+(`docs/knowledge/`). Project skills:
+
+- `check-all`: runs every check (`scripts/check_all.sh`) with one summary.
 
 ## Notes
 

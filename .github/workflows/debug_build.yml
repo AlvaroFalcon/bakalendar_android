@@ -18,7 +18,13 @@ jobs:
           java-version: 17
           distribution: 'temurin'
 
-      - name: Build debug APK
+      - name: Check docs and knowledge links
+        run: python3 scripts/check_docs.py
+
+      - name: Unit tests
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug
+          ./gradlew testDebugUnitTest
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug
