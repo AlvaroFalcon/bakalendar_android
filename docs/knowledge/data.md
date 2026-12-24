@@ -19,6 +19,9 @@ Sources: *measured on YYYY-MM-DD* · *official docs* (link) · *verified in loca
 - Text is only in English: `lang`, `language`, `locale` and `Accept-Language: es` all return the
   English synopsis. Of 100 current-season anime none had a Spanish title; 86 had an English one
   (*measured on 2026-12-24*).
+- `/genres/anime` lists 78 genres, themes and demographics. `broadcast.string` can also be "Not scheduled
+  once per week", "Sundays at Unknown" or null, and `duration` follows "N hr N min per ep" or "Unknown"
+  (*measured on 2026-12-24*).
 - Personal and commercial use, caching and display are allowed. From 2027-01-01 the data may not be
   used to train AI models. Artwork and descriptions belong to their owners and are not licensed by
   Tenrai. The service can stop without notice ([terms](https://tenrai.org/terms), read 2026-12-24;
@@ -32,6 +35,14 @@ Sources: *measured on YYYY-MM-DD* · *official docs* (link) · *verified in loca
 - TMDB has translated data and is free for non-commercial use with attribution
   ([FAQ](https://developer.themoviedb.org/docs/faq), read 2026-12-24); matching its entries to
   MyAnimeList ids is not solved.
+- TMDB also forbids using its content with AI applications and caching it for more than 6 months
+  ([terms](https://www.themoviedb.org/api-terms-of-use), read 2026-12-24).
+- ML Kit translation keeps the text on the phone but sends device, app and usage data and an
+  installation identifier to Google, so "no data collected" would stop being true
+  ([data disclosure](https://developers.google.com/ml-kit/android-data-disclosure), read 2026-12-24).
+- ML Kit translation 17.0.3 adds about 6.8 MB compressed on 64-bit ARM, against a 5.1 MB signed bundle
+  (*measured on 2026-12-24*), plus about 30 MB per language model
+  ([docs](https://developers.google.com/ml-kit/language/translation/android), read 2026-12-24).
 
 ## Schedules and cache
 - `anime.page` is not an API page: it is the position in the season, and `page = 0` marks a favourite
