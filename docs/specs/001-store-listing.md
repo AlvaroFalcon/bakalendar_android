@@ -145,7 +145,7 @@ Conviene saber
 • Los datos proceden de MyAnimeList a través de Tenrai, una API no oficial. BaKalendar no está afiliada a ninguno de los dos.
 ```
 
-**Depends on the translation.** Once the app is published in this language, replace "De momento la app está en inglés." with the line below (1614/4000 in total):
+**Depends on the translation.** Once the app is published in this language, replace "De momento la app está en inglés." with the line below (1614/4000 in total). Its second sentence is provisional: it depends on whether spec 002 ends up translating genres and synopses:
 
 ```text
 La app está en español. Las sinopsis y los géneros aparecen en inglés.
@@ -238,7 +238,7 @@ Bom saber
 • Os dados vêm do MyAnimeList por meio da Tenrai, uma API não oficial. O BaKalendar não é afiliado a nenhum dos dois.
 ```
 
-**Depends on the translation.** Once the app is published in this language, replace "Por enquanto, o app está em inglês." with the line below (1591/4000 in total):
+**Depends on the translation.** Once the app is published in this language, replace "Por enquanto, o app está em inglês." with the line below (1591/4000 in total). Its second sentence is provisional: it depends on whether spec 002 ends up translating genres and synopses:
 
 ```text
 O app está em português. As sinopses e os gêneros aparecem em inglês.
