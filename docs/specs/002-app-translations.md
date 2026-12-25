@@ -1,7 +1,7 @@
 # Spec 002: app texts in English, Spanish and Brazilian Portuguese
 
-Status: agreed
-Owner OK on the spec: 2026-12-25 · Owner OK on the plan: pending
+Status: in progress
+Owner OK on the spec: 2026-12-25 · Owner OK on the plan: 2026-12-25
 
 ## Problem
 
@@ -231,8 +231,9 @@ change in the Play form. No translation quality was measured for any option.
 | `info_demographic` | Demographic | = | Demografía | Demografia |
 | `info_members` | Members | **MyAnimeList users** | Usuarios en MyAnimeList | Usuários no MyAnimeList |
 
-`notification_title` becomes a plural, and the two forms of `notification_text` become separate
-texts, because they take different values.
+`notification_title` becomes two texts, for one and for several episodes: Lint does not allow a plural
+without its number in Portuguese, where "one" also covers zero. The two forms of `notification_text`
+also become separate, because they take different values.
 
 New texts:
 

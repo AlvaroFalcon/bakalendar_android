@@ -14,9 +14,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.frostfel.animelist.R
 import com.frostfel.animelist.databinding.EpisodeItemBinding
 import com.frostfel.animelist.model.EpisodeItem
+import com.frostfel.animelist.views.utils.dateText
+import com.frostfel.animelist.views.utils.dayAndTimeText
+import com.frostfel.animelist.views.utils.textLocale
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 /** Aired episodes are tappable; upcoming ones are faded and show the expected date. */
 class EpisodesAdapter(
@@ -32,9 +33,6 @@ class EpisodesAdapter(
             notifyDataSetChanged()
         }
 
-    private val airedFormat = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-    private val expectedFormat = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm")
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
         ViewHolder(EpisodeItemBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
@@ -42,7 +40,7 @@ class EpisodesAdapter(
         val episode = getItem(position)
         val context = holder.itemView.context
         with(holder.binding) {
-            number.text = episode.number.toString()
+            number.text = String.format(context.textLocale(), "%d", episode.number)
             number.setTextColor(accent)
             numberLabel.setTextColor(accent)
             numberBox.backgroundTintList = ColorStateList.valueOf(ColorUtils.blendARGB(accent, Color.WHITE, 0.86f))
@@ -51,11 +49,11 @@ class EpisodesAdapter(
             // Aired dates come as a day (JST); expected ones are exact slots in the user's zone.
             val date = episode.date?.let {
                 if (episode.aired) {
-                    it.toLocalDate().format(airedFormat)
+                    context.dateText(it.toLocalDate())
                 } else {
                     context.getString(
                         R.string.episode_expected,
-                        it.withZoneSameInstant(ZoneId.systemDefault()).format(expectedFormat)
+                        context.dayAndTimeText(it.withZoneSameInstant(ZoneId.systemDefault()))
                     )
                 }
             }
@@ -63,8 +61,9 @@ class EpisodesAdapter(
                 context.getString(R.string.episode_filler).takeIf { episode.filler },
                 context.getString(R.string.episode_recap).takeIf { episode.recap },
             )
-            subtitle.text = (listOfNotNull(date) + badges).joinToString(" · ")
-            subtitle.isVisible = subtitle.text.isNotEmpty()
+            val details = (listOfNotNull(date) + badges).joinToString(" · ")
+            subtitle.text = details
+            subtitle.isVisible = details.isNotEmpty()
 
             play.isVisible = episode.aired
             play.backgroundTintList = ColorStateList.valueOf(accent)

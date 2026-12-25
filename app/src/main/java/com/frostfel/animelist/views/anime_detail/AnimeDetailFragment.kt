@@ -31,6 +31,7 @@ import com.frostfel.animelist.databinding.WatchSheetBinding
 import com.frostfel.animelist.model.Anime
 import com.frostfel.animelist.model.AnimeWithPreferences
 import com.frostfel.animelist.model.EpisodeItem
+import com.frostfel.animelist.model.GenericMalData
 import com.frostfel.animelist.model.RelatedItem
 import com.frostfel.animelist.model.StreamingLink
 import com.frostfel.animelist.model.TrailerInfo
@@ -39,7 +40,15 @@ import com.frostfel.animelist.model.nextEpisodeAt
 import com.frostfel.animelist.model.thumbnailUrl
 import com.frostfel.animelist.model.watchUrl
 import com.frostfel.animelist.notifications.NotificationPermissionRequest
+import com.frostfel.animelist.views.utils.ApiLabels
+import com.frostfel.animelist.views.utils.airedText
+import com.frostfel.animelist.views.utils.apiLabel
+import com.frostfel.animelist.views.utils.broadcastText
+import com.frostfel.animelist.views.utils.durationText
 import com.frostfel.animelist.views.utils.loadCached
+import com.frostfel.animelist.views.utils.textLocale
+import com.frostfel.animelist.views.utils.timeText
+import com.frostfel.animelist.views.utils.weekdayText
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -49,10 +58,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import java.text.NumberFormat
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.time.format.TextStyle
-import java.util.Locale
 
 private const val ANIME_ID_PARAM = "ANIME_ID"
 private const val SYNOPSIS_LINES = 5
@@ -181,24 +186,26 @@ class AnimeDetailFragment : Fragment() {
         val group = binding.stats
         group.removeAllViews()
         if (anime.score > 0) {
-            group.addView(statChip(getString(R.string.detail_score, anime.score), R.drawable.ic_star_rounded))
+            group.addView(statChip(String.format(requireContext().textLocale(), "%.2f", anime.score), R.drawable.ic_star_rounded))
         }
         if (anime.rank > 0) group.addView(statChip(getString(R.string.detail_rank, anime.rank)))
-        anime.type?.let { group.addView(statChip(it)) }
+        anime.type?.let { group.addView(statChip(requireContext().apiLabel(ApiLabels.TYPES, it))) }
         if (anime.episodes > 0) {
             group.addView(
                 statChip(resources.getQuantityString(R.plurals.detail_episodes, anime.episodes, anime.episodes))
             )
         }
-        val season = anime.season?.replaceFirstChar { it.titlecase(Locale.getDefault()) }
-        if (season != null && anime.year != null) group.addView(statChip("$season ${anime.year}"))
+        val season = anime.season?.let { requireContext().apiLabel(ApiLabels.SEASONS, it) }
+        if (season != null && anime.year != null) {
+            group.addView(statChip(getString(R.string.season_and_year, season, anime.year)))
+        }
         group.isVisible = group.isNotEmpty()
     }
 
     private fun bindGenres(anime: Anime) {
         val group = binding.genres
         group.removeAllViews()
-        anime.genres.forEach { group.addView(statChip(it.name).apply { tag = GENRE_TAG }) }
+        anime.genres.forEach { group.addView(statChip(requireContext().apiLabel(ApiLabels.TAGS, it.name)).apply { tag = GENRE_TAG }) }
         group.isVisible = group.isNotEmpty()
     }
 
@@ -213,9 +220,8 @@ class AnimeDetailFragment : Fragment() {
         binding.nextEpisodeCountdown.text = countdownText(requireContext(), now, next)
         binding.nextEpisodeWhen.text = getString(
             R.string.detail_when_local,
-            local.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
-                .replaceFirstChar { it.titlecase(Locale.getDefault()) },
-            local.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+            requireContext().weekdayText(local.dayOfWeek),
+            requireContext().timeText(local)
         )
     }
 
@@ -232,6 +238,9 @@ class AnimeDetailFragment : Fragment() {
         binding.description.maxLines = SYNOPSIS_LINES
         binding.description.text = anime.synopsis ?: getString(R.string.detail_no_synopsis)
         binding.readMore.isVisible = false
+        val language = requireContext().textLocale().language
+        binding.translate.isVisible = anime.synopsis != null && language != "en"
+        binding.translate.setOnClickListener { anime.synopsis?.let { openTranslation(it, language) } }
         // Only offer "Read more" when the text is actually cut.
         binding.description.post {
             val layout = binding.description.layout ?: return@post
@@ -248,21 +257,23 @@ class AnimeDetailFragment : Fragment() {
     }
 
     private fun bindInformation(anime: Anime) {
+        val context = requireContext()
+        fun tags(names: List<GenericMalData>) =
+            names.joinToString { context.apiLabel(ApiLabels.TAGS, it.name) }.takeIf { it.isNotEmpty() }
         val rows = listOfNotNull(
             anime.titleEnglish?.takeIf { it != anime.title }?.let { R.string.info_english_title to it },
             anime.titleJapanese?.let { R.string.info_japanese_title to it },
-            anime.status?.let { R.string.info_status to it },
-            anime.aired.stringValue?.let { R.string.info_aired to it },
-            anime.broadcast.stringValue?.let { R.string.info_broadcast to it },
+            anime.status?.let { R.string.info_status to context.apiLabel(ApiLabels.STATUSES, it) },
+            context.airedText(anime.aired)?.let { R.string.info_aired to it },
+            context.broadcastText(anime.broadcast)?.let { R.string.info_broadcast to it },
             anime.studios.joinToString { it.name }.takeIf { it.isNotEmpty() }?.let { R.string.info_studios to it },
-            anime.source?.let { R.string.info_source to it },
-            anime.duration?.let { R.string.info_duration to it },
-            anime.rating?.let { R.string.info_rating to it },
-            anime.themes.joinToString { it.name }.takeIf { it.isNotEmpty() }?.let { R.string.info_themes to it },
-            anime.demographics.joinToString { it.name }.takeIf { it.isNotEmpty() }
-                ?.let { R.string.info_demographic to it },
+            anime.source?.let { R.string.info_source to context.apiLabel(ApiLabels.SOURCES, it) },
+            anime.duration?.let { R.string.info_duration to context.durationText(it) },
+            anime.rating?.let { R.string.info_rating to context.apiLabel(ApiLabels.RATINGS, it) },
+            tags(anime.themes)?.let { R.string.info_themes to it },
+            tags(anime.demographics)?.let { R.string.info_demographic to it },
             anime.members.takeIf { it > 0 }
-                ?.let { R.string.info_members to NumberFormat.getIntegerInstance().format(it) },
+                ?.let { R.string.info_members to NumberFormat.getIntegerInstance(context.textLocale()).format(it) },
         )
         val container = binding.infoRows
         container.removeAllViews()
@@ -297,6 +308,7 @@ class AnimeDetailFragment : Fragment() {
         binding.nextEpisodeIcon.imageTintList = accentList
         binding.nextEpisodeLabel.setTextColor(accent)
         binding.readMore.setTextColor(accent)
+        binding.translate.setTextColor(accent)
         binding.malButton.setTextColor(accent)
         binding.malButton.iconTint = accentList
         relatedAdapter.accent = accent
@@ -451,11 +463,32 @@ class AnimeDetailFragment : Fragment() {
         }
     }
 
+    /** Shows [text] in the Google Translate app when installed, on its website otherwise. */
+    private fun openTranslation(text: String, language: String) {
+        val app = Intent(Intent.ACTION_PROCESS_TEXT)
+            .setType("text/plain")
+            .setPackage(TRANSLATE_PACKAGE)
+            .putExtra(Intent.EXTRA_PROCESS_TEXT, text)
+            .putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true)
+        try {
+            startActivity(app)
+        } catch (noApp: ActivityNotFoundException) {
+            val website = TRANSLATE_URL.toUri().buildUpon()
+                .appendQueryParameter("sl", "en")
+                .appendQueryParameter("tl", language)
+                .appendQueryParameter("text", text)
+                .appendQueryParameter("op", "translate")
+            openUrl(website.toString())
+        }
+    }
+
     private fun openUrl(url: String) {
         startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     }
 
     companion object {
+        private const val TRANSLATE_PACKAGE = "com.google.android.apps.translate"
+        private const val TRANSLATE_URL = "https://translate.google.com/"
         private const val GENRE_TAG = "genre"
         private const val TAB_EPISODES = 1
         private val SCORE_STAR_COLOR = "#F5B301".toColorInt()

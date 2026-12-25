@@ -32,6 +32,25 @@ android {
         unitTests.includeAndroidResources = true
     }
 
+    androidResources {
+        // The languages the app is translated to: Android 13+ offers them in its settings. The filter
+        // also drops the libraries' other languages, so a phone in French is not half in French.
+        generateLocaleConfig true
+        localeFilters += ['en', 'es', 'pt']
+    }
+
+    bundle {
+        language {
+            // Install every language, so that choosing another one in Android's settings works offline.
+            enableSplit = false
+        }
+    }
+
+    lint {
+        error 'MissingTranslation', 'ExtraTranslation', 'MissingQuantity', 'ImpliedQuantity',
+                'StringFormatMatches', 'HardcodedText', 'SetTextI18n'
+    }
+
     buildFeatures {
         viewBinding true
     }

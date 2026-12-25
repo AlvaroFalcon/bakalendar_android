@@ -20,6 +20,8 @@ import com.frostfel.animelist.model.SortOrder
 import com.frostfel.animelist.notifications.NotificationPermissionRequest
 import com.frostfel.animelist.utils.getQueryFlow
 import com.frostfel.animelist.views.season_list.adapter.AnimeListAdapter
+import com.frostfel.animelist.views.utils.ApiLabels
+import com.frostfel.animelist.views.utils.apiLabel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
@@ -181,19 +183,21 @@ open class SeasonAnimeFragment : Fragment() {
         val names = selected.filter { it !in genres }.sorted() + genres
         sheet.genresTitle.isVisible = names.isNotEmpty()
         val group = sheet.genreFilter
-        val current = (0 until group.childCount).map { (group.getChildAt(it) as Chip).text.toString() }
+        val current = (0 until group.childCount).map { group.getChildAt(it).tag as String }
         if (current != names) {
             group.removeAllViews()
             names.forEach { name ->
                 val chip = layoutInflater.inflate(R.layout.genre_filter_chip, group, false) as Chip
-                chip.text = name
+                // The API name is the filter's key; the text is only its translation.
+                chip.tag = name
+                chip.text = requireContext().apiLabel(ApiLabels.TAGS, name)
                 chip.setOnClickListener { viewModel.onGenreTap(name) }
                 group.addView(chip)
             }
         }
         (0 until group.childCount).forEach {
             val chip = group.getChildAt(it) as Chip
-            chip.isChecked = chip.text.toString() in selected
+            chip.isChecked = chip.tag as String in selected
         }
     }
 

@@ -13,13 +13,12 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.frostfel.animelist.MainActivity
 import com.frostfel.animelist.R
+import com.frostfel.animelist.views.utils.timeText
+import com.frostfel.animelist.views.utils.weekdayText
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.time.format.TextStyle
-import java.util.Locale
 
 object FavouritesNotifier {
     const val CHANNEL_ID = "fav_anime"
@@ -38,20 +37,18 @@ object FavouritesNotifier {
 
     fun notify(context: Context, upcoming: List<UpcomingEpisode>) {
         if (upcoming.isEmpty() || !canNotify(context)) return
+        // Android keeps the channel's texts: update them in case the language changed.
+        createChannel(context)
 
-        val times = upcoming.map { formatAiringTime(it.airsAt) }
-        val first = upcoming.first()
-        val text = context.resources.getQuantityString(
-            R.plurals.notification_text,
-            upcoming.size,
-            first.anime.title ?: "",
-            times.first(),
-            upcoming.size
-        )
-        val style = NotificationCompat.InboxStyle()
-        upcoming.zip(times).forEach { (episode, time) ->
-            style.addLine(context.getString(R.string.notification_line, episode.anime.title ?: "", time))
+        val times = upcoming.map { formatAiringTime(context, it.airsAt) }
+        val lines = upcoming.zip(times).map { (episode, time) ->
+            context.getString(R.string.notification_line, episode.anime.title ?: "", time)
         }
+        val count = upcoming.size
+        val text = lines.singleOrNull()
+            ?: context.resources.getQuantityString(R.plurals.notification_summary, count, count)
+        val style = NotificationCompat.InboxStyle()
+        lines.forEach(style::addLine)
 
         val openApp = PendingIntent.getActivity(
             context,
@@ -60,7 +57,7 @@ object FavouritesNotifier {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setContentTitle(context.getString(R.string.notification_title))
+            .setContentTitle(context.getString(if (count == 1) R.string.notification_title_one else R.string.notification_title_several))
             .setContentText(text)
             .setStyle(if (upcoming.size > 1) style else NotificationCompat.BigTextStyle().bigText(text))
             .setSmallIcon(R.drawable.ic_star)
@@ -86,13 +83,13 @@ object FavouritesNotifier {
 
     /** "16:00" for today, "Sat 01:05" otherwise, in the user's timezone. */
     internal fun formatAiringTime(
+        context: Context,
         airsAt: ZonedDateTime,
-        zone: ZoneId = ZoneId.systemDefault(),
-        locale: Locale = Locale.getDefault()
+        zone: ZoneId = ZoneId.systemDefault()
     ): String {
         val local = airsAt.withZoneSameInstant(zone)
-        val time = local.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale))
+        val time = context.timeText(local)
         return if (local.toLocalDate() == LocalDate.now(zone)) time
-        else "${local.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)} $time"
+        else "${context.weekdayText(local.dayOfWeek, TextStyle.SHORT)} $time"
     }
 }
