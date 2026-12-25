@@ -1,7 +1,7 @@
 # Spec 003: a notification for each episode
 
-Status: draft
-Owner OK on the spec: pending · Owner OK on the plan: pending
+Status: agreed
+Owner OK on the spec: 2026-12-25 · Owner OK on the plan: pending
 
 ## Problem
 
@@ -13,7 +13,7 @@ hours early and one at 09:30 almost a day early. They still have to remember the
 
 It is one of the most repeated requests in reviews of similar apps (`docs/knowledge/product.md`), and
 it gives a reason to keep the app installed between visits. Verdict: **build a smaller version**: all
-favourites, no per-anime switch yet, no special permission, no database change.
+favourites, no per-anime switch yet, no database change.
 
 How we will know: the app has no analytics, so the signals are the owner's test, reviews, and
 uninstalls in Play Console.
@@ -57,26 +57,31 @@ In Android (official docs, read on 2026-12-24):
   ([changes](https://developer.android.com/about/versions/15/behavior-changes-all)).
 - An app can lower the importance of an existing channel only if the user has not changed that channel
   ([reference](https://developer.android.com/reference/android/app/NotificationManager)).
+- Withdrawing the permission stops the app and deletes its exact alarms, with no broadcast; granting it
+  sends one that a manifest receiver can get
+  ([AlarmManager](https://developer.android.com/reference/android/app/AlarmManager)). Even exact alarms
+  can be spaced several minutes apart while the phone is idle.
 - Exact-alarm rules: [Android 14](https://developer.android.com/about/versions/14/changes/schedule-exact-alarms),
   [Google Play](https://support.google.com/googleplay/android-developer/answer/16558241).
 
 ## Decisions
 
-Waiting for the owner; the recommended answer is the one the criteria below assume.
-
-1. **Which anime notify?** Recommended: every favourite. A per-anime switch needs a database change,
-   so it would come with statuses, where "watching" may be the better filter.
-2. **What happens to the daily summary?** Recommended: keep it, without sound or pop-up. It is the
-   safety net if the phone holds back an alert. Alternatives: remove it, or leave it as it is.
-3. **Is a possible delay acceptable?** Recommended: yes, use `setAndAllowWhileIdle` with no special
-   permission. The time is the Japanese broadcast, so precision to the minute would not mean that
-   the episode can be watched then. An exact mode can be added if the owner's test shows long delays.
+- Every favourite notifies. A per-anime switch would need a database change, so it is considered again
+  with statuses, where "watching" may be the better filter (*owner, 2026-12-25*).
+- The daily summary stays, without sound or pop-up, as a safety net (*owner, 2026-12-25*).
+- The app asks for permission to be on time instead of accepting a delay (*owner, 2026-12-25*). It uses
+  `SCHEDULE_EXACT_ALARM` with `setExactAndAllowWhileIdle`, never `USE_EXACT_ALARM`: that one needs no
+  request, but if Google decided that the app is not a calendar it could not be published. Without the
+  permission, alerts still arrive through `setAndAllowWhileIdle`.
 
 ## Assumptions
 
 - On by default for existing users too: they chose their favourites and already accepted notifications.
 - The alert comes at the broadcast time, not before it. Advance notice ("15 minutes before") is left out.
 - No episode number: the season data does not have it, and counting weeks is wrong after a week off.
+- The permission is offered once, with an explanation, when the user has a favourite and has allowed
+  notifications: Android opens a settings screen, so asking without context would be confusing. After
+  "Not now" it stays available in the drawer and is never offered by itself again.
 - Controls are Android's own notification settings, one switch per type, opened from the drawer. This
   avoids building a settings screen for two switches.
 - An alert is still worth showing up to 12 hours late (phone off overnight), because it states the
@@ -108,7 +113,16 @@ Reliability
   and the daily check, without the user doing anything.
 - [ ] Changing the phone's timezone does not move the moment of the alert; the text uses the new zone.
 - [ ] Alerts work offline with the saved schedule.
-- [ ] The app requests no exact-alarm permission.
+
+Permission to be on time
+- [ ] On Android 12 or later, a user with a favourite, notifications allowed and no exact-alarm permission
+  sees one explanation with "Allow", which opens Android's screen for this app, and "Not now".
+- [ ] It is not shown if the permission is already granted, on older Android versions, or a second time.
+- [ ] With the permission, the alert is scheduled as an exact alarm that also fires while the phone is idle.
+- [ ] Without it, or after the user withdraws it, alerts are still scheduled, only less precisely.
+- [ ] Granting it applies to alerts already scheduled, without reopening the app.
+- [ ] While it is missing, the drawer has an "On-time alerts" entry that opens Android's screen for it.
+- [ ] The app does not declare `USE_EXACT_ALARM`.
 
 Daily summary and controls
 - [ ] The daily summary still arrives, without sound or pop-up, unless the user had changed its settings,
@@ -125,7 +139,7 @@ Safety
 ### What the owner tests on the phone
 
 1. Update over the version already installed: the favourites are still there.
-2. Add as favourites two or three series that air today or tomorrow. Check that each alert arrives, write
+2. Accept the "on-time alerts" permission when it is offered. Add as favourites two or three series that air today or tomorrow. Check that each alert arrives, write
    down its arrival time and the scheduled one, and note whether the phone was in use or idle.
 3. Restart the phone before one of those broadcasts, without opening the app: the alert still arrives.
 4. Tap an alert: it opens that anime.
@@ -133,20 +147,39 @@ Safety
 6. Drawer → Notifications: turn off the daily summary and check that episode alerts still arrive.
 7. Open a favourite without a time, such as Steel Ball Run: it says that there will be no alert.
 
+8. Withdraw the on-time permission in Android's settings and open the app: alerts still arrive, maybe
+   later. The permission can be given again from the drawer.
+
 A debug build with a different signature cannot update the Play version, so step 1 needs a build signed
 like the installed one, for example through a Play testing track.
 
 ## Out of scope
 
 - Per-anime switch, advance notice, episode number, and quiet hours (Android's Do Not Disturb covers it).
-- Exact alarms and asking the user to exempt the app from battery optimisation.
+- Asking the user to exempt the app from battery optimisation.
 - Knowing about delays, weeks off or each platform's release time: there is no data for it.
 - Promising delivery after a force stop, or on phones that block background apps, until the app is opened.
 - Refreshing favourites from a future season before it starts; it belongs with the seasons feature.
 
 ## Plan
 
-To be written after the owner's OK on the spec.
+New code goes in `notifications/`. Tests are written first in each step.
+
+| # | Step | Files | How it is checked | Criterion |
+|---|---|---|---|---|
+| 1 | Time rules: no slot after a known end date; which broadcasts are due since the last check (12-hour limit, not before the favourite was added); when the next one is | `model/AnimeSchedule.kt`, new `EpisodeAlerts.kt` | Unit tests with fixed dates: finale, premiere, two at once, first run, timezone change | When there must be no alert; never twice |
+| 2 | The notification: "episode" channel, texts, one per anime, opens the detail with Back to the main screen; the summary channel becomes silent | `FavouritesNotifier.kt`, `strings.xml` | Robolectric: text, channel importance, intents | Alerts; daily summary |
+| 3 | Scheduling: one alarm for the next broadcast, exact if allowed and inexact if not; a receiver notifies and sets the next one | new `EpisodeAlertScheduler.kt`, `EpisodeAlertReceiver.kt`, `AndroidManifest.xml` | Robolectric: alarm time and type, with and without the permission | Alerts; permission |
+| 4 | Reschedule on favourite change, season refresh, app open, daily check, restart, app update and permission granted | `AnimeDbRepositoryImpl.kt`, `SeasonRefresher.kt`, `MainActivityViewModel.kt`, `FavouritesAiringWorker.kt`, `DatabaseModule.kt` | Robolectric: each event leaves the right alarm; existing favourites tests stay green | Reliability; favourites kept |
+| 5 | Screens: the one-time explanation, the two drawer entries, the "no alert" message in the detail | `NotificationPermissionRequest.kt`, `MainActivity.kt`, `drawer_menu.xml`, `AnimeDetailFragment.kt`, `strings.xml` | Robolectric UI tests; screenshots in light and dark | Permission; controls |
+| 6 | Knowledge, full checks, independent `verifier` | `docs/knowledge/` | `scripts/check_all.sh`, then the owner's test on the phone | All |
+
+Risks:
+- Some manufacturers block background apps even with the permission. Only the test on a real phone shows
+  it; the daily summary is the safety net.
+- Withdrawing the permission deletes the alarms without warning the app, so alerts come back at the next
+  daily check or when the app is opened.
+- Spec 002 also edits `strings.xml`: merge `develop` before the pull request and translate the new texts.
 
 ## Verification
 
