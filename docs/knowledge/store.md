@@ -18,6 +18,9 @@ facts end with "re-check before relying on it".
 - Absent from 42 generic searches in the US, Spain, Mexico and Brazil, listed in
   [spec 001](../specs/001-store-listing.md), including "anime calendar", which is in its title. It does
   appear for "bakalendar" (*measured on 2026-12-24; re-check before relying on it*).
+- `python3 scripts/store_rank.py rank` repeats those searches and saves them in `docs/store/`; `listing`
+  compares the public texts with the spec. Both read public pages whose format may change (*verified on
+  2026-12-25*).
 - "calendario", "horario" and "schedule" searches show small calendar apps, some with under 1,000
   installs; "estrenos", "temporada" and "lançamentos" show mostly streaming apps (*measured on
   2026-12-24; re-check before relying on it*).

@@ -1,7 +1,7 @@
 # Spec 001: Store listing and organic growth
 
-Status: agreed
-Owner OK on the spec: 2026-12-25 · Owner OK on the plan: pending
+Status: in progress
+Owner OK on the spec: 2026-12-25 · Owner OK on the plan: 2026-12-25
 
 ## Problem
 

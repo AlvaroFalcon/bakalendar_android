@@ -1,0 +1,43 @@
+country,query,position,results,first_five
+US,anime schedule,,29,net.myanimelist.app com.akira.sync com.anidex.site io.animecalendar.anime_calendar com.greencopper.animefrontier
+US,anime calendar,,30,io.animecalendar.anime_calendar com.manganews.manga_news com.communitybakery.meronpan com.greencopper.animefrontier net.myanimelist.app
+US,anime tracker,,29,net.myanimelist.app com.niro.app com.anime.dotcom com.axiel7.moelist com.nekoapp
+US,seasonal anime,,30,net.myanimelist.app com.silime.app com.ezaowsla.anipeak com.anivala.watchanimetv com.eaat.syncanime
+US,anime countdown,,10,com.animecountdown.twa com.brunoschalch.timeuntil tv.countdown.twa com.jupli.countdowntoanything com.moviescountdown.twa
+US,anime release dates,,30,com.crunchyroll.crunchyroid com.greencopper.animefrontier net.myanimelist.app com.newai.ooc com.smilegate.outerplane.stove.google
+US,anime airing,,30,net.myanimelist.app com.animecountdown.twa com.crunchyroll.crunchyroid com.niro.app com.ezaowsla.anipeak
+US,upcoming anime,,30,com.ezaowsla.anipeak com.bhantul.animeto com.crunchyroll.crunchyroid net.myanimelist.app com.noonanime.watchhindi
+US,anime episode reminder,,13,com.kasagimobile com.animecountdown.twa com.anime.tracker com.vuzeda.animewatchlist.tracker com.episodes.episodes
+US,anime notifications,,13,com.animeringtone.animemusic0512 com.anime.mar com.jdevsappstudio.animepedia com.appsvelasquez.anime.ringtones.tonosdeanime.ringtones com.anime.ringtone.hdwallpaperstore
+US,simulcast,,30,com.autoxloo.simcasts.presenter com.velocicast.mobile.greensboro cast.video.screenmirroring.casttotv com.velocicast.mobile.southern org.beaconmidatlantic.simulcast
+US,anime release schedule,,29,net.myanimelist.app me.livechart.android com.anidex.site com.akira.sync io.animecalendar.anime_calendar
+US,anime airing schedule,,30,com.anidex.site com.akira.sync com.ezaowsla.anipeak com.greencopper.animefrontier io.animecalendar.anime_calendar
+ES,calendario anime,,30,io.animecalendar.anime_calendar com.communitybakery.meronpan com.manganews.manga_news com.Sunflare.lovelycalendar com.bluemuffingames.trackmyanime
+ES,calendario de anime,,30,io.animecalendar.anime_calendar tv.galgo.animebox com.manganews.manga_news com.communitybakery.meronpan fun.animeon.mobile
+ES,estrenos anime,,11,com.crunchyroll.crunchyroid com.ezaowsla.anipeak tv.galgo.animebox com.noonanime.watchhindi anim.e
+ES,horario anime,,30,io.animecalendar.anime_calendar com.communitybakery.meronpan com.yan.android.anitime com.animecountdown.twa net.myanimelist.app
+ES,seguimiento anime,,29,net.myanimelist.app com.niro.app com.anime.dotcom com.axiel7.moelist com.vuzeda.animewatchlist.tracker
+ES,temporada anime,,30,anim.e com.crunchyroll.crunchyroid com.zeitdev.animeslime com.simkl.lists com.jonathanantoine.simkl
+ES,anime en emision,,19,com.crunchyroll.crunchyroid anim.e com.sirus.animenerzeus com.zeitdev.animeslime pro.anioload.animecenter
+ES,proximos episodios anime,,30,com.crunchyroll.crunchyroid com.kiwi.animes com.ezaowsla.anipeak tv.galgo.animebox manga.anime.toon
+ES,lista anime,,30,net.myanimelist.app com.axiel7.moelist com.axiel7.anihyou com.anime.dotcom com.vuzeda.animewatchlist.tracker
+ES,recordatorio anime,,30,com.anime.dotcom com.niro.app com.vuzeda.animewatchlist.tracker net.myanimelist.app com.yan.android.anitime
+ES,guia anime,,30,com.crunchyroll.crunchyroid com.mangadvice.app net.myanimelist.app com.niro.app com.TokoMr.Moored.proa.Wallpapers
+ES,calendario animes,,30,io.animecalendar.anime_calendar com.communitybakery.meronpan com.Sunflare.lovelycalendar com.manganews.manga_news com.zeitdev.animeslime
+MX,calendario anime,,30,io.animecalendar.anime_calendar com.communitybakery.meronpan com.Sunflare.lovelycalendar com.manganews.manga_news com.animecountdown.twa
+MX,estrenos anime,,30,anim.e com.crunchyroll.crunchyroid com.ezaowsla.anipeak com.noonanime.watchhindi com.sirus.animenerzeus
+MX,horario anime,,30,io.animecalendar.anime_calendar com.communitybakery.meronpan com.yan.android.anitime com.animecountdown.twa com.zeitdev.animeslime
+MX,temporada anime,,30,anim.e com.zeitdev.animeslime com.crunchyroll.crunchyroid com.zeitdev.animezeitlite com.simkl.lists
+BR,calendário anime,,50,com.communitybakery.meronpan com.kami.flix.animes calendar.agenda.planner.app io.animecalendar.anime_calendar com.manganews.manga_news
+BR,calendario anime,,50,io.animecalendar.anime_calendar com.communitybakery.meronpan com.manganews.manga_news com.Sunflare.lovelycalendar net.myanimelist.app
+BR,calendário de animes,,50,com.play_animes_tv.appclient io.animecalendar.anime_calendar com.communitybakery.meronpan com.kami.flix.animes com.manganews.manga_news
+BR,lançamentos anime,,50,com.play_animes_tv.appclient com.kami.flix.animes com.crunchyroll.crunchyroid com.homuraanimes.clientapp com.greencopper.animefrontier
+BR,temporada anime,,50,com.ezaowsla.anipeak com.play_animes_tv.appclient com.crunchyroll.crunchyroid com.kami.flix.animes fun.animeon.mobile
+BR,animes da temporada,,50,com.play_animes_tv.appclient com.kami.flix.animes me.livechart.android com.twisty.giganima com.crunchyroll.crunchyroid
+BR,horário anime,,50,io.animecalendar.anime_calendar com.animecountdown.twa com.play_animes_tv.appclient com.smilegate.outerplane.stove.google com.animetime
+BR,lista de animes,,50,com.myanimes.myanimes_app com.vuzeda.animewatchlist.tracker net.myanimelist.app com.axiel7.moelist com.anime.dotcom
+BR,próximos episódios anime,,50,com.animecountdown.twa com.kami.flix.animes com.crunchyroll.crunchyroid com.play_animes_tv.appclient com.ezaowsla.anipeak
+BR,acompanhar animes,,50,net.myanimelist.app com.funanimes.app com.homuraanimes.clientapp com.kami.flix.animes com.play_animes_tv.appclient
+BR,guia de animes,,50,com.vuzeda.animewatchlist.tracker com.niro.app com.play_animes_tv.appclient net.myanimelist.app com.mangadvice.app
+BR,animes lançamentos,,50,com.kami.flix.animes com.play_animes_tv.appclient com.animebrazili.jackalappshd com.homuraanimes.clientapp com.funanimes.app
+BR,calendário animes,,50,com.play_animes_tv.appclient com.kami.flix.animes io.animecalendar.anime_calendar com.communitybakery.meronpan com.manganews.manga_news
