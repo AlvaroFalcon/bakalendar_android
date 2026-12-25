@@ -44,9 +44,9 @@ Sources: *measured on YYYY-MM-DD* · *official docs* (link) · *verified in loca
 - Broadcast day and time exist for 41 of the 42 fall 2026 TV series now airing, but for only 68 of all
   136 titles airing: ONA releases usually have none. 68 of 70 winter 2027 TV series already have them
   (*measured on 2026-12-24*).
-- `nextEpisodeAt` ignores `aired.to`, which 25 of the 136 titles airing already have, so a series can show
-  a next episode after its finale until `status` changes (*verified in the code and measured,
-  2026-12-24*).
+- `status` stays "Currently Airing" for a while after the finale, so `nextEpisodeAt` also stops at
+  `aired.to`, which 25 of the 136 titles airing already have (*verified in the code and measured,
+  2026-12-25*).
 - Removing a favourite deletes its whole row in `user_anime_preferences`, and adding one replaces it:
   any other user data stored there would be lost (*verified in the code, 2026-12-24*).
 - `status` is compared as English text ("Finished Airing", "Not yet aired"), so API values must be

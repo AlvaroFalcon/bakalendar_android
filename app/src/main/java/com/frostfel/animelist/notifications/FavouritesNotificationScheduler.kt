@@ -22,7 +22,7 @@ object FavouritesNotificationScheduler {
     private val NOTIFY_AT: LocalTime = LocalTime.of(10, 0)
 
     fun schedule(context: Context) {
-        FavouritesNotifier.createChannel(context)
+        FavouritesNotifier.createChannels(context)
         cancelLegacyAlarm(context)
         val request = PeriodicWorkRequestBuilder<FavouritesAiringWorker>(1, TimeUnit.DAYS)
             .setInitialDelay(delayUntilNext(NOTIFY_AT, ZonedDateTime.now()).toMillis(), TimeUnit.MILLISECONDS)

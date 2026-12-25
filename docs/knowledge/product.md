@@ -33,8 +33,8 @@ may already be solved, and the counts are approximate.
 ## Gaps in the app
 - The interface is only in English (`app/src/main/res/values`), while the store listing is
   translated (*verified in the code, 2026-12-24*).
-- There is one daily notification at 10:00, not one per episode; only the current season is shown;
-  there is no widget, sharing or in-app review (*verified in the code, 2026-12-24*).
+- Only the current season is shown; there is no widget, sharing or in-app review (*verified in the
+  code, 2026-12-24*).
 
 ## Order of the app features
 - Per-episode notification, widget, statuses and watched episodes, upcoming and past seasons, share "my

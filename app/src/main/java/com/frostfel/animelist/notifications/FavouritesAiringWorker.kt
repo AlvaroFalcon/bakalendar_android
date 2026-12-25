@@ -24,11 +24,15 @@ class FavouritesAiringWorker(
     interface Dependencies {
         fun animeDbRepository(): AnimeDbRepository
         fun seasonRefresher(): SeasonRefresher
+        fun episodeAlertScheduler(): EpisodeAlertScheduler
     }
 
     override suspend fun doWork(): Result {
         val deps = EntryPointAccessors.fromApplication(applicationContext, Dependencies::class.java)
+        // Before refreshing, so that a finale missed while the phone was off is still announced.
+        deps.episodeAlertScheduler().update()
         refreshIfStale(deps.seasonRefresher())
+        deps.episodeAlertScheduler().update()
         val upcoming = deps.animeDbRepository().getAllFav().airingWithin(ZonedDateTime.now())
         FavouritesNotifier.notify(applicationContext, upcoming)
         return Result.success()

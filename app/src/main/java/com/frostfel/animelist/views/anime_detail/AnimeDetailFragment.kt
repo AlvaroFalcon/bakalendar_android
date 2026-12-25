@@ -35,6 +35,7 @@ import com.frostfel.animelist.model.RelatedItem
 import com.frostfel.animelist.model.StreamingLink
 import com.frostfel.animelist.model.TrailerInfo
 import com.frostfel.animelist.model.countdownText
+import com.frostfel.animelist.model.hasUnknownSchedule
 import com.frostfel.animelist.model.nextEpisodeAt
 import com.frostfel.animelist.model.thumbnailUrl
 import com.frostfel.animelist.model.watchUrl
@@ -171,6 +172,7 @@ class AnimeDetailFragment : Fragment() {
     private fun bindFavourite(item: AnimeWithPreferences) {
         val starred = item.userPreferences?.starred == true
         binding.favoriteFab.setText(if (starred) R.string.detail_in_favorites else R.string.detail_add_favorite)
+        binding.noAlertNote.isVisible = starred && item.anime.hasUnknownSchedule()
         binding.favoriteFab.setIconResource(if (starred) R.drawable.ic_star_rounded else R.drawable.ic_star_outline)
         binding.favoriteFab.setOnClickListener {
             if (viewModel.onFavTap(item)) notificationPermission.requestIfNeeded()

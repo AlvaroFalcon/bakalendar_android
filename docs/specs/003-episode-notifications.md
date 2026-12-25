@@ -1,7 +1,7 @@
 # Spec 003: a notification for each episode
 
-Status: agreed
-Owner OK on the spec: 2026-12-25 · Owner OK on the plan: pending
+Status: in progress
+Owner OK on the spec: 2026-12-25 · Owner OK on the plan: 2026-12-25
 
 ## Problem
 
@@ -173,6 +173,10 @@ New code goes in `notifications/`. Tests are written first in each step.
 | 4 | Reschedule on favourite change, season refresh, app open, daily check, restart, app update and permission granted | `AnimeDbRepositoryImpl.kt`, `SeasonRefresher.kt`, `MainActivityViewModel.kt`, `FavouritesAiringWorker.kt`, `DatabaseModule.kt` | Robolectric: each event leaves the right alarm; existing favourites tests stay green | Reliability; favourites kept |
 | 5 | Screens: the one-time explanation, the two drawer entries, the "no alert" message in the detail | `NotificationPermissionRequest.kt`, `MainActivity.kt`, `drawer_menu.xml`, `AnimeDetailFragment.kt`, `strings.xml` | Robolectric UI tests; screenshots in light and dark | Permission; controls |
 | 6 | Knowledge, full checks, independent `verifier` | `docs/knowledge/` | `scripts/check_all.sh`, then the owner's test on the phone | All |
+
+Change while implementing step 4: instead of calling the scheduler from each repository, one observer of
+the favourites, started in `Application.kt`, reacts to every change in them or their schedules. The
+behaviour is the same, and a change is not lost when the user leaves the screen.
 
 Risks:
 - Some manufacturers block background apps even with the permission. Only the test on a real phone shows

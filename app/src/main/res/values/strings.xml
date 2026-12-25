@@ -30,7 +30,7 @@
     <string name="retry">Retry</string>
     <string name="favorites_empty">Tap the star on an anime to add it to your favorites.</string>
     <string name="search_no_results">No anime matches your search or filter.</string>
-    <string name="notification_channel_name">Favorite anime airing</string>
+    <string name="notification_channel_name">Daily summary</string>
     <string name="notification_channel_description">Daily reminder of your favorite anime airing in the next 24 hours</string>
     <string name="search_clear">Clear search</string>
     <string name="detail_next_episode">Next episode</string>
@@ -98,5 +98,15 @@
     <string name="calendar_empty_day">Nothing airs this day.</string>
     <string name="calendar_empty_day_favorites">None of your favorites airs this day.</string>
     <string name="back">Back</string>
+    <string name="episode_channel_name">Episode alerts</string>
+    <string name="episode_channel_description">One alert when each of your favorites is scheduled to air in Japan</string>
+    <string name="episode_alert_text">Scheduled for %1$s on Japanese TV. Streaming platforms may have it later.</string>
+    <string name="exact_alarm_title">Get alerts on time</string>
+    <string name="exact_alarm_message">Android may delay the alerts for your favorites. To get them at their scheduled time, allow alarms and reminders for BaKalendar on the next screen.</string>
+    <string name="exact_alarm_allow">Allow</string>
+    <string name="exact_alarm_not_now">Not now</string>
+    <string name="menu_notifications">Notifications</string>
+    <string name="menu_exact_alarms">On-time alerts</string>
+    <string name="detail_no_alert">This anime has no known broadcast time, so you won\'t get episode alerts for it.</string>
     <string name="notification_line">%1$s · %2$s</string>
 </resources>
