@@ -84,6 +84,11 @@ your country" and "we collect no data" (`policy.md` is a generic template that d
 - Nothing is published without the owner's OK (*`CLAUDE.md`, rule 2*).
 - The listing does not promise the app in Spanish or Portuguese until that version is published
   (*owner's brief, 2026-12-24*).
+- The texts are published first, without waiting for the images or the translation (*owner, 2026-12-25*).
+- The Spanish and Portuguese texts say that the app is still in English (*owner, 2026-12-25*).
+- The drawn character of the icon and the backgrounds may stay: the owner paid an artist for it (*owner,
+  2026-12-25*). The written permission for commercial use is still to be located.
+- A spec for the season website follows the listing (*owner, 2026-12-25*).
 
 ## Proposal
 
@@ -323,13 +328,8 @@ Needed from the owner, last 90 days unless noted:
 
 ## Open questions for the owner
 
-1. Publish the texts first, without waiting for the images or the translation? Recommended: yes.
-2. Say openly in Spanish and Portuguese that the app is still in English? Recommended: yes.
-3. Screenshots with invented titles and own covers? Recommended: yes. Real covers look more attractive but
-   risk a rejection or a claim.
-4. Who drew the character in the icon and in the background of the screenshots, and may we use it?
-   Recommended: if there is no clear licence, leave it out of the new images and review the icon.
-5. Prepare a spec for the season website? Recommended: yes, after the listing.
+1. Screenshots with invented titles and own covers? Recommended: yes. Real covers look more attractive but
+   risk a rejection or a claim. (Asked again on 2026-12-25 with a sketch.)
 
 ## Acceptance criteria
 
