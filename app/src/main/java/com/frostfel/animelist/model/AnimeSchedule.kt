@@ -3,6 +3,7 @@ package com.frostfel.animelist.model
 import android.content.Context
 import com.frostfel.animelist.R
 import com.frostfel.animelist.views.utils.broadcastText
+import com.frostfel.animelist.views.utils.quantityText
 import java.time.Duration
 import java.time.LocalDate
 import java.time.ZonedDateTime
@@ -31,7 +32,7 @@ fun countdownText(context: Context, now: ZonedDateTime, next: ZonedDateTime): St
     val days = untilNext.toDays().toInt()
     val hours = (untilNext.toHours() % 24).toInt()
     val minutes = (untilNext.toMinutes() % 60).toInt()
-    fun text(plural: Int, count: Int) = context.resources.getQuantityString(plural, count, count)
+    fun text(plural: Int, count: Int) = context.quantityText(plural, count)
     fun join(first: String, second: String?) =
         if (second == null) first else context.getString(R.string.countdown_two_parts, first, second)
     return when {

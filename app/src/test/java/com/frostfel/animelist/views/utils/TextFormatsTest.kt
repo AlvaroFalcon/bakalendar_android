@@ -2,6 +2,7 @@ package com.frostfel.animelist.views.utils
 
 import android.content.Context
 import android.provider.Settings
+import com.frostfel.animelist.R
 import com.frostfel.animelist.model.Aired
 import com.frostfel.animelist.model.AiredProp
 import com.frostfel.animelist.model.AiredPropDetail
@@ -60,6 +61,7 @@ class TextFormatsTest {
         assertEquals("Desde el 2 oct 2026", spanish.airedText(aired(from, none, "Oct 2, 2026 to ?")))
         assertEquals("2026", spanish.airedText(aired(AiredPropDetail(null, null, 2026), none, "2026")))
         assertEquals("oct 2026", spanish.airedText(aired(AiredPropDetail(null, 10, 2026), none, "Oct 2026")))
+        assertEquals("Desde oct 2026", spanish.airedText(aired(AiredPropDetail(null, 10, 2026), none, "Oct 2026 to ?")))
         assertNull(spanish.airedText(aired(none, none, "Not available")))
         assertNull(spanish.airedText(Aired(null, null, null)))
         assertNull(spanish.airedText(aired(AiredPropDetail(31, 2, 2026), none, "?")))
@@ -96,6 +98,15 @@ class TextFormatsTest {
         assertEquals("en", french.textLocale().language)
         assertEquals("Friday", french.weekdayText(friday.dayOfWeek))
         assertEquals("Oct 9, 2026", french.dateText(friday))
+        // Arabic has its own digits and Japanese has no plurals: neither may leak into the English texts.
+        for (qualifier in listOf("ar-rEG", "fa-rIR", "ja-rJP")) {
+            val phone = phone(qualifier)
+            assertEquals("1 day, 2 hours", countdownText(phone, friday, friday.plusDays(1).plusHours(2)))
+            assertEquals("1 episode", phone.quantityText(R.plurals.detail_episodes, 1))
+            assertEquals("#90", phone.numberText(R.string.detail_rank, 90))
+            assertEquals("24 min per episode", phone.durationText("24 min per ep"))
+            assertEquals("Oct 9, 2026", phone.dateText(friday))
+        }
     }
 
     @Test

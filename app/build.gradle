@@ -48,7 +48,7 @@ android {
 
     lint {
         error 'MissingTranslation', 'ExtraTranslation', 'MissingQuantity', 'ImpliedQuantity',
-                'StringFormatMatches', 'HardcodedText', 'SetTextI18n'
+                'StringFormatMatches', 'StringFormatCount', 'HardcodedText', 'SetTextI18n'
     }
 
     buildFeatures {

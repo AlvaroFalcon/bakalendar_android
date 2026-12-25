@@ -46,6 +46,8 @@ import com.frostfel.animelist.views.utils.apiLabel
 import com.frostfel.animelist.views.utils.broadcastText
 import com.frostfel.animelist.views.utils.durationText
 import com.frostfel.animelist.views.utils.loadCached
+import com.frostfel.animelist.views.utils.numberText
+import com.frostfel.animelist.views.utils.quantityText
 import com.frostfel.animelist.views.utils.textLocale
 import com.frostfel.animelist.views.utils.timeText
 import com.frostfel.animelist.views.utils.weekdayText
@@ -188,11 +190,11 @@ class AnimeDetailFragment : Fragment() {
         if (anime.score > 0) {
             group.addView(statChip(String.format(requireContext().textLocale(), "%.2f", anime.score), R.drawable.ic_star_rounded))
         }
-        if (anime.rank > 0) group.addView(statChip(getString(R.string.detail_rank, anime.rank)))
+        if (anime.rank > 0) group.addView(statChip(requireContext().numberText(R.string.detail_rank, anime.rank)))
         anime.type?.let { group.addView(statChip(requireContext().apiLabel(ApiLabels.TYPES, it))) }
         if (anime.episodes > 0) {
             group.addView(
-                statChip(resources.getQuantityString(R.plurals.detail_episodes, anime.episodes, anime.episodes))
+                statChip(requireContext().quantityText(R.plurals.detail_episodes, anime.episodes))
             )
         }
         val season = anime.season?.let { requireContext().apiLabel(ApiLabels.SEASONS, it) }
@@ -363,7 +365,7 @@ class AnimeDetailFragment : Fragment() {
         val sheet = WatchSheetBinding.inflate(layoutInflater)
         val dialog = BottomSheetDialog(requireContext())
         sheet.sheetTitle.text = listOfNotNull(
-            getString(R.string.watch_where_title, episode.number), episode.title
+            requireContext().numberText(R.string.watch_where_title, episode.number), episode.title
         ).joinToString(" · ")
         sheet.note.isVisible = streaming.isNotEmpty()
         if (streaming.isEmpty()) {

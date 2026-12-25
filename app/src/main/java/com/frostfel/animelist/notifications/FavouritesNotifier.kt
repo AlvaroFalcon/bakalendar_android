@@ -13,6 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.frostfel.animelist.MainActivity
 import com.frostfel.animelist.R
+import com.frostfel.animelist.views.utils.quantityText
 import com.frostfel.animelist.views.utils.timeText
 import com.frostfel.animelist.views.utils.weekdayText
 import java.time.LocalDate
@@ -46,7 +47,7 @@ object FavouritesNotifier {
         }
         val count = upcoming.size
         val text = lines.singleOrNull()
-            ?: context.resources.getQuantityString(R.plurals.notification_summary, count, count)
+            ?: context.quantityText(R.plurals.notification_summary, count)
         val style = NotificationCompat.InboxStyle()
         lines.forEach(style::addLine)
 

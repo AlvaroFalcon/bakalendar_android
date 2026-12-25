@@ -105,6 +105,7 @@
     <string name="season_and_year">%1$s %2$s</string>
     <string name="related_content_desc">%1$s: %2$s</string>
     <string name="aired_from">From %1$s</string>
+    <string name="aired_from_month">From %1$s</string>
     <string name="aired_range">%1$s – %2$s</string>
     <string name="broadcast_day_time">%1$s, %2$s (Japan time)</string>
     <string name="broadcast_day_only">%1$s, time to be confirmed</string>

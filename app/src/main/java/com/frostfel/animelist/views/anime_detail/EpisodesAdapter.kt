@@ -16,6 +16,7 @@ import com.frostfel.animelist.databinding.EpisodeItemBinding
 import com.frostfel.animelist.model.EpisodeItem
 import com.frostfel.animelist.views.utils.dateText
 import com.frostfel.animelist.views.utils.dayAndTimeText
+import com.frostfel.animelist.views.utils.numberText
 import com.frostfel.animelist.views.utils.textLocale
 import java.time.ZoneId
 
@@ -44,7 +45,7 @@ class EpisodesAdapter(
             number.setTextColor(accent)
             numberLabel.setTextColor(accent)
             numberBox.backgroundTintList = ColorStateList.valueOf(ColorUtils.blendARGB(accent, Color.WHITE, 0.86f))
-            title.text = episode.title ?: context.getString(R.string.episode_untitled, episode.number)
+            title.text = episode.title ?: context.numberText(R.string.episode_untitled, episode.number)
 
             // Aired dates come as a day (JST); expected ones are exact slots in the user's zone.
             val date = episode.date?.let {

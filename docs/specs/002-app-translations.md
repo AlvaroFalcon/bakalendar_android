@@ -244,6 +244,7 @@ New texts:
 | Countdown with two parts | %1$s, %2$s | %1$s y %2$s | %1$s e %2$s |
 | Season and year | %1$s %2$s | %1$s %2$s | %1$s %2$s |
 | Dates, still airing | From %1$s | Desde el %1$s | Desde %1$s |
+| Dates, still airing, without the day | From %1$s | Desde %1$s | Desde %1$s |
 | Dates, finished | %1$s – %2$s | %1$s – %2$s | %1$s – %2$s |
 | Schedule in Japan | %1$s, %2$s (Japan time) | %1$s, %2$s (hora de Japón) | %1$s, %2$s (horário do Japão) |
 | Schedule without a time | %1$s, time to be confirmed | %1$s, hora por confirmar | %1$s, horário a confirmar |

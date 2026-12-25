@@ -1,7 +1,10 @@
 package com.frostfel.animelist.views.utils
 
 import android.content.Context
+import android.content.res.Configuration
 import android.text.format.DateFormat
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 import com.frostfel.animelist.R
 import com.frostfel.animelist.data.DayOfWeek as ApiDayOfWeek
 import com.frostfel.animelist.model.Aired
@@ -27,6 +30,23 @@ fun Context.textLocale(): Locale {
     return (0 until locales.size()).map { locales[it] }.firstOrNull { it.language == language }
         ?: Locale.forLanguageTag(language)
 }
+
+/**
+ * This context in the language of the texts. Android takes digits and plural rules from the phone's
+ * language, so without it a phone in Arabic would show Arabic digits inside English texts.
+ */
+private fun Context.inTextLanguage(): Context {
+    val locale = textLocale()
+    if (resources.configuration.locales[0] == locale) return this
+    return createConfigurationContext(Configuration(resources.configuration).apply { setLocale(locale) })
+}
+
+/** Like getString, for texts with a number inside. */
+fun Context.numberText(@StringRes id: Int, number: Int): String = inTextLanguage().getString(id, number)
+
+/** Like getQuantityString, with [count] both as the quantity and as the number shown. */
+fun Context.quantityText(@PluralsRes id: Int, count: Int): String =
+    inTextLanguage().resources.getQuantityString(id, count, count)
 
 private fun Context.format(skeleton: String, value: TemporalAccessor): String {
     val locale = textLocale()
@@ -57,7 +77,9 @@ fun Context.airedText(aired: Aired): String? {
     return when {
         to != null && to != from -> getString(R.string.aired_range, from, to)
         // Films have a single date and no "to"; open-ended series come as "Oct 2, 2026 to ?".
-        to == null && aired.stringValue?.endsWith("to ?") == true -> getString(R.string.aired_from, from)
+        to == null && aired.stringValue?.endsWith("to ?") == true ->
+            // Spanish says "desde el 2 oct 2026" but "desde oct 2026".
+            getString(if (aired.prop.from.day == null) R.string.aired_from_month else R.string.aired_from, from)
         else -> from
     }
 }
@@ -96,7 +118,7 @@ fun Context.durationText(duration: String): String {
     val match = DURATION.matchEntire(duration.trim()) ?: return if (duration == "Unknown") getString(R.string.api_source_unknown) else duration
     val units = listOf(R.string.duration_hours, R.string.duration_minutes, R.string.duration_seconds)
     val length = units.mapIndexedNotNull { index, unit ->
-        match.groupValues[index + 1].toIntOrNull()?.let { getString(unit, it) }
+        match.groupValues[index + 1].toIntOrNull()?.let { numberText(unit, it) }
     }.joinToString(" ")
     if (length.isEmpty()) return duration
     return if (match.groupValues[4].isEmpty()) length else getString(R.string.duration_per_episode, length)
