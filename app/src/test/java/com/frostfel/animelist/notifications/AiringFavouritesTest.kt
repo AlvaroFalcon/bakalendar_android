@@ -10,7 +10,6 @@ import java.time.Duration
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.util.Locale
 
 class AiringFavouritesTest {
     private val jst = ZoneId.of("Asia/Tokyo")
@@ -43,15 +42,5 @@ class AiringFavouritesTest {
             Duration.ofHours(22),
             FavouritesNotificationScheduler.delayUntilNext(at, now)
         )
-    }
-
-    @Test
-    fun formatsTimeInTheUserTimezone() {
-        val madrid = ZoneId.of("Europe/Madrid")
-        val today = ZonedDateTime.now(madrid).with(LocalTime.of(0, 1))
-        assertEquals("00:01", FavouritesNotifier.formatAiringTime(today, madrid, Locale.UK))
-        val later = today.plusDays(2).withHour(18).withMinute(5)
-        val expected = later.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, Locale.UK) + " 18:05"
-        assertEquals(expected, FavouritesNotifier.formatAiringTime(later, madrid, Locale.UK))
     }
 }

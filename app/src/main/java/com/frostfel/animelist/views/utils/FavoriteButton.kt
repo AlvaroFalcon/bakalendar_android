@@ -19,7 +19,9 @@ class FavoriteButton @JvmOverloads constructor(
         )
     }
 
+    /** Shows whether the anime is a favourite; screen readers hear what a tap does. */
     fun setState(enabled: Boolean) {
+        contentDescription = context.getString(if (enabled) R.string.favorite_remove else R.string.favorite_add)
         setImageDrawable(
             ResourcesCompat.getDrawable(
                 context.resources,

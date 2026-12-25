@@ -166,7 +166,7 @@ class AnimeDetailActivityTest {
 
                 // Fridays 23:00 JST, currently airing: always has a next episode.
                 assertTrue(activity.findViewById<View>(R.id.nextEpisodeCard).isVisible)
-                assertTrue(activity.findViewById<TextView>(R.id.nextEpisodeWhen).text.endsWith("your time"))
+                assertTrue(activity.findViewById<TextView>(R.id.nextEpisodeWhen).text.endsWith("(your time)"))
 
                 val info = activity.findViewById<LinearLayout>(R.id.infoRows)
                 val text = (0 until info.childCount).mapNotNull { info.getChildAt(it) as? LinearLayout }

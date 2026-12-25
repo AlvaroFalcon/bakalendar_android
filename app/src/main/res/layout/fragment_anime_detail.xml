@@ -268,6 +268,19 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/translate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/selectableItemBackground"
+                android:paddingVertical="4dp"
+                android:text="@string/synopsis_translate"
+                android:textColor="@color/primary_color"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
                 android:id="@+id/relatedTitle"
                 style="@style/DetailSectionTitle"
                 android:layout_width="wrap_content"

@@ -9,8 +9,11 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.frostfel.animelist.R
 import com.frostfel.animelist.databinding.RelatedItemBinding
 import com.frostfel.animelist.model.RelatedItem
+import com.frostfel.animelist.views.utils.ApiLabels
+import com.frostfel.animelist.views.utils.apiLabel
 import com.frostfel.animelist.views.utils.loadCached
 
 /** Horizontal carousel of related anime and manga; the relation label uses [accent]. */
@@ -32,16 +35,19 @@ class RelatedAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = getItem(position)
+        val context = holder.itemView.context
+        val relationLabel = context.apiLabel(ApiLabels.RELATIONS, item.relation)
         with(holder.binding) {
             name.text = item.name
-            relation.text = item.relation
+            relation.text = relationLabel
             relation.isVisible = item.relation.isNotEmpty()
             relation.backgroundTintList = ColorStateList.valueOf(accent)
-            mediaType.text = item.mediaType
+            mediaType.text = item.mediaType?.let { context.apiLabel(ApiLabels.TYPES, it) }
             mediaType.isVisible = !item.mediaType.isNullOrEmpty()
             cover.setImageDrawable(null)
             cover.loadCached(item.imageUrl)
-            root.contentDescription = "${item.relation}: ${item.name}"
+            root.contentDescription = if (relationLabel.isEmpty()) item.name
+            else context.getString(R.string.related_content_desc, relationLabel, item.name)
             root.setOnClickListener { onClick(item) }
         }
     }

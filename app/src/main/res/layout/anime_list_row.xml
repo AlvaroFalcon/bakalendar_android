@@ -73,7 +73,6 @@
                 android:background="@drawable/favorite_button_background"
                 android:padding="7dp"
                 android:scaleType="fitCenter"
-                android:contentDescription="@string/favorite_button_content_desc"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 

@@ -11,13 +11,13 @@ import com.frostfel.animelist.databinding.ActivityCalendarBinding
 import com.frostfel.animelist.model.AnimeWithPreferences
 import com.frostfel.animelist.notifications.NotificationPermissionRequest
 import com.frostfel.animelist.views.anime_detail.AnimeDetailActivity
+import com.frostfel.animelist.views.utils.weekdayText
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 /** Monday to Sunday, with what airs each day in the user's timezone. */
 @AndroidEntryPoint
@@ -39,7 +39,7 @@ class CalendarActivity : AppCompatActivity() {
         binding.backButton.setOnClickListener { finish() }
         binding.dayPager.adapter = pagerAdapter
         TabLayoutMediator(binding.dayTabs, binding.dayPager) { tab, position ->
-            tab.text = CalendarPagerAdapter.DAYS[position].getDisplayName(TextStyle.SHORT, Locale.getDefault())
+            tab.text = weekdayText(CalendarPagerAdapter.DAYS[position], TextStyle.SHORT)
         }.attach()
         if (savedInstanceState == null) {
             val today = CalendarPagerAdapter.DAYS.indexOf(LocalDate.now().dayOfWeek)

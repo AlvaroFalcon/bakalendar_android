@@ -1,6 +1,6 @@
 # Spec 003: a notification for each episode
 
-Status: in progress
+Status: done
 Owner OK on the spec: 2026-12-25 · Owner OK on the plan: 2026-12-25
 
 ## Problem
@@ -94,8 +94,8 @@ Alerts
 - [ ] With notifications allowed, when a favourite reaches its scheduled broadcast time the user gets a
   notification for it, never before that time.
 - [ ] The title is the anime's name. The text gives the scheduled time in the user's timezone, says it
-  is the Japanese broadcast and that platforms may publish later. Proposed: "Scheduled for 16:00 on
-  Japanese TV. Streaming platforms may have it later."
+  is the Japanese broadcast and that platforms may publish later. Text: "Scheduled on Japanese TV:
+  16:00 (your time). Streaming platforms may have it later."
 - [ ] No text says that the episode is out or available, and none shows an episode number.
 - [ ] Tapping it opens that anime's detail, and Back leads to the main screen.
 - [ ] Two favourites at the same time give two notifications, each opening its own anime.
@@ -191,7 +191,7 @@ On 2026-12-25 the independent `verifier` ran all checks (green) and passed every
 an unreleased series with a weekly slot but no full start date (2 of 439 upcoming titles) got an alert
 every week. It is fixed in `AnimeSchedule.kt` with a test, and the full checks were run again, green.
 
-- Pending: integrate spec 002 and add the Spanish and Portuguese texts.
+- Spec 002 is integrated: the new texts are in English, Spanish and Portuguese, with its glossary.
 - Not covered by a test: that opening the app sets the alarm (`Application.kt`).
 - To test by the owner, because it depends on a real phone: the list under "What the owner tests on the
   phone", above all the arrival times with the phone idle and after a restart.

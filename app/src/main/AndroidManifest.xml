@@ -6,6 +6,10 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
+    <queries>
+        <package android:name="com.google.android.apps.translate" />
+    </queries>
+
     <application
         android:name=".Application"
         android:allowBackup="true"

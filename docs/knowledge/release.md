@@ -14,6 +14,10 @@ YYYY-MM-DD*.
   release with "Bad credentials": the `GH_PAT` secret needs renewing (*CI run log, 2026-12-24*).
 - `versionCode` and `versionName` are in `app/build.gradle`; the last ones are 18 and 1.8 (*2026-12-24*).
 
+- The bundle installs every language on every phone (`bundle.language.enableSplit = false`), and
+  `localeFilters` keeps only en, es and pt, libraries included: a new language must be added there too
+  (`app/build.gradle`, 2026-12-25).
+
 ## Building in a cloud session
 - The container has no Android SDK. Install the command line tools from dl.google.com, then
   `platform-tools`, `platforms;android-36` and `build-tools;35.0.0`, and export `ANDROID_HOME`

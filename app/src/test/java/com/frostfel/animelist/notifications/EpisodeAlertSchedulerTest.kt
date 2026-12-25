@@ -125,9 +125,9 @@ class EpisodeAlertSchedulerTest {
 
         assertEquals(setOf("Frieren", "Mushoku"), alerts().map { it.extras.getString(Notification.EXTRA_TITLE) }.toSet())
         val alert = alerts().single { it.extras.getString(Notification.EXTRA_TITLE) == "Frieren" }
-        val time = FavouritesNotifier.formatAiringTime(friday2300)
+        val time = FavouritesNotifier.formatAiringTime(context, friday2300)
         assertEquals(
-            "Scheduled for $time on Japanese TV. Streaming platforms may have it later.",
+            "Scheduled on Japanese TV: $time (your time). Streaming platforms may have it later.",
             alert.extras.getCharSequence(Notification.EXTRA_TEXT).toString()
         )
         val intents = shadowOf(alert.contentIntent).savedIntents

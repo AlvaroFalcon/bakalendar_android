@@ -31,8 +31,8 @@ may already be solved, and the counts are approximate.
   2026-12-24*).
 
 ## Gaps in the app
-- The interface is only in English (`app/src/main/res/values`), while the store listing is
-  translated (*verified in the code, 2026-12-24*).
+- The interface is in English, Spanish and Brazilian Portuguese since spec 002; synopses are in English
+  and open in Google Translate (*verified in the code, 2026-12-25*).
 - Only the current season is shown; there is no widget, sharing or in-app review (*verified in the
   code, 2026-12-24*).
 

@@ -2,6 +2,8 @@ package com.frostfel.animelist.model
 
 import android.content.Context
 import com.frostfel.animelist.R
+import com.frostfel.animelist.views.utils.broadcastText
+import com.frostfel.animelist.views.utils.quantityText
 import java.time.Duration
 import java.time.LocalDate
 import java.time.ZonedDateTime
@@ -35,36 +37,26 @@ private fun AiredPropDetail?.toLocalDate(): LocalDate? {
     return runCatching { LocalDate.of(year, month, day) }.getOrNull()
 }
 
-/** "2 days, 3 hours", "3 hours, 20 minutes" or "20 minutes" until [next]. */
+/** "2 days, 3 hours", "3 hours, 20 minutes" or "20 minutes" until [next]; parts that are zero are left out. */
 fun countdownText(context: Context, now: ZonedDateTime, next: ZonedDateTime): String {
     val untilNext = Duration.between(now, next)
     val days = untilNext.toDays().toInt()
     val hours = (untilNext.toHours() % 24).toInt()
     val minutes = (untilNext.toMinutes() % 60).toInt()
-    val resources = context.resources
-    val daysText = resources.getQuantityString(R.plurals.airing_days, days, days)
-    val hoursText = resources.getQuantityString(R.plurals.airing_hours, hours, hours)
-    val minutesText = resources.getQuantityString(R.plurals.airing_minutes, minutes, minutes)
+    fun text(plural: Int, count: Int) = context.quantityText(plural, count)
+    fun join(first: String, second: String?) =
+        if (second == null) first else context.getString(R.string.countdown_two_parts, first, second)
     return when {
-        days > 0 -> "$daysText, $hoursText"
-        hours > 0 -> "$hoursText, $minutesText"
-        else -> minutesText
+        days > 0 -> join(text(R.plurals.airing_days, days), if (hours > 0) text(R.plurals.airing_hours, hours) else null)
+        hours > 0 -> join(
+            text(R.plurals.airing_hours, hours), if (minutes > 0) text(R.plurals.airing_minutes, minutes) else null
+        )
+        else -> text(R.plurals.airing_minutes, minutes.coerceAtLeast(1))
     }
 }
 
+/** "Next episode in 2 days, 3 hours", or the weekly slot in Japan when no episode is expected. */
 fun Anime.getNextBroadcastString(context: Context, now: ZonedDateTime = ZonedDateTime.now()): String {
-    val next = nextEpisodeAt(now) ?: return broadcast.stringValue ?: ""
-    val untilNext = Duration.between(now, next)
-    val days = untilNext.toDays()
-    val hours = untilNext.toHours() % 24
-    val minutes = untilNext.toMinutes() % 60
-    val resources = context.resources
-    val daysText = resources.getQuantityString(R.plurals.airing_days, days.toInt(), days.toInt())
-    val hoursText = resources.getQuantityString(R.plurals.airing_hours, hours.toInt(), hours.toInt())
-    val minutesText = resources.getQuantityString(R.plurals.airing_minutes, minutes.toInt(), minutes.toInt())
-    return when {
-        days > 0 -> context.getString(R.string.two_values_airing, daysText, hoursText)
-        hours > 0 -> context.getString(R.string.two_values_airing, hoursText, minutesText)
-        else -> context.getString(R.string.one_value_airing, minutesText)
-    }
+    val next = nextEpisodeAt(now) ?: return context.broadcastText(broadcast).orEmpty()
+    return context.getString(R.string.next_episode_in, countdownText(context, now, next))
 }
