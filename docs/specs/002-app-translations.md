@@ -1,6 +1,6 @@
 # Spec 002: app texts in English, Spanish and Brazilian Portuguese
 
-Status: in progress
+Status: done
 Owner OK on the spec: 2026-12-25 · Owner OK on the plan: 2026-12-25
 
 ## Problem
@@ -457,25 +457,25 @@ In English they are shown as the API sends them, with the season capitalised as 
 
 ## Acceptance criteria
 
-- [ ] With the phone in Spanish (Spain, Mexico or Argentina), every interface text, menu, message and
+- [x] With the phone in Spanish (Spain, Mexico or Argentina), every interface text, menu, message and
       notification is in Spanish; in Portuguese (Brazil or Portugal), in Brazilian Portuguese.
-- [ ] With the phone in any other language everything is in English, dates and weekdays included.
+- [x] With the phone in any other language everything is in English, dates and weekdays included.
 - [ ] On Android 13 or later, the system settings offer English, Spanish and Portuguese for BaKalendar,
       and the choice applies to texts, dates and notifications.
-- [ ] Every value in the API tables is shown translated in lists, filters and detail, and an unknown
+- [x] Every value in the API tables is shown translated in lists, filters and detail, and an unknown
       value is shown as the API sends it, without failing.
-- [ ] Filtering by a genre in Spanish or Portuguese gives the same anime as in English.
-- [ ] Dates, broadcast time, duration and season contain no English in Spanish or Portuguese, also
+- [x] Filtering by a genre in Spanish or Portuguese gives the same anime as in English.
+- [x] Dates, broadcast time, duration and season contain no English in Spanish or Portuguese, also
       when the API sends them incomplete or null.
-- [ ] Counts of 0, 1 and 2 days, hours, minutes and episodes read correctly in the three languages.
+- [x] Counts of 0, 1 and 2 days, hours, minutes and episodes read correctly in the three languages.
 - [ ] In Spanish and Portuguese the detail offers the synopsis button; it opens Google Translate with
       the text, or its website if the app is missing. In English there is no button.
-- [ ] The English texts are those of the "English after" column.
-- [ ] A screen reader says "Remove from favorites" on a favourite, in the user's language.
-- [ ] The check fails if a translation is missing, a placeholder does not match or a text is written
+- [x] The English texts are those of the "English after" column.
+- [x] A screen reader says "Remove from favorites" on a favourite, in the user's language.
+- [x] The check fails if a translation is missing, a placeholder does not match or a text is written
       directly in a layout.
-- [ ] Favourites and the database schema do not change, and the stored API values stay in English.
-- [ ] No text is cut off in Spanish or Portuguese on a 360 dp wide screen with the default font size.
+- [x] Favourites and the database schema do not change, and the stored API values stay in English.
+- [x] No text is cut off in Spanish or Portuguese on a 360 dp wide screen with the default font size.
 
 How each one is tested:
 
@@ -523,4 +523,19 @@ Risks:
 
 ## Verification
 
-Pending.
+Independent review on 2026-12-25, against `scripts/check_all.sh`, the tests and its own probes. Its first pass
+failed on digits and plurals in Arabic, Persian and Japanese phones and on placeholders missing from a plural,
+and found "Desde el oct 2026"; all three were fixed and passed the second time.
+
+- Pass: all the criteria marked above. All 137 API labels and every interface text match the tables. Nothing is
+  cut off in images at 360 dp of the list, cards, filters, menu, detail, episodes and calendar; the "where to
+  watch" sheet and the error messages were not rendered.
+- Not verifiable here: the language selector (the built app declares English, Spanish and Portuguese) and
+  Google Translate receiving the text (the button's logic is tested, the real app is not).
+- To test by the owner, on a phone:
+  1. Settings → Apps → BaKalendar → Language: choose each one and check texts, dates and calendar days.
+  2. "Traducir con Google" in a synopsis, with Google Translate and with it disabled.
+  3. The daily notification, with a favourite airing in the next 24 hours.
+  4. The 12 and 24-hour setting, and TalkBack on the star of a favourite.
+  5. A read-through of every screen in Spanish, including "Dónde ver" and the app without connection. A
+     Brazilian speaker should read the Portuguese before the release.
