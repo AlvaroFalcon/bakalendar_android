@@ -1,7 +1,7 @@
 # Spec 001: Store listing and organic growth
 
-Status: draft
-Owner OK on the spec: pending · Owner OK on the plan: pending
+Status: agreed
+Owner OK on the spec: 2026-12-25 · Owner OK on the plan: pending
 
 ## Problem
 
@@ -88,6 +88,8 @@ your country" and "we collect no data" (`policy.md` is a generic template that d
 - The Spanish and Portuguese texts say that the app is still in English (*owner, 2026-12-25*).
 - The drawn character of the icon and the backgrounds may stay: the owner paid an artist for it (*owner,
   2026-12-25*). The written permission for commercial use is still to be located.
+- The screenshots show real anime with their covers, accepting the risk that Google rejects them or a
+  rights holder complains (*owner, 2026-12-25*). Own covers and invented titles were the recommendation.
 - A spec for the season website follows the listing (*owner, 2026-12-25*).
 
 ## Proposal
@@ -251,9 +253,10 @@ O app está em português. As sinopses e os gêneros aparecem em inglês.
 
 ### 3. Screenshots
 
-Six portrait screenshots of 1080×1920 with a short caption above the real interface. The app runs with
-**sample data: invented titles and our own abstract covers**, so no protected cover, title or platform
-logo appears. The feature graphic is redone with the same rule and no screenshot inside.
+Six portrait screenshots of 1080×1920 with a short caption above the real interface of the published
+version, with real anime of the current season. To limit the risk, covers appear only inside the interface,
+never cut out, enlarged or used as decoration, and the feature graphic is redone without covers. If Google
+or a rights holder objects, the images are replaced with invented titles and our own covers.
 
 | # | Screen | Spanish | English | Portuguese |
 |---|---|---|---|---|
@@ -326,11 +329,6 @@ Needed from the owner, last 90 days unless noted:
 - The review thresholds (3 favourites, 5 days, 14 days, 120 days) are our judgement; there is no usage
   data to derive them from.
 
-## Open questions for the owner
-
-1. Screenshots with invented titles and own covers? Recommended: yes. Real covers look more attractive but
-   risk a rejection or a claim. (Asked again on 2026-12-25 with a sketch.)
-
 ## Acceptance criteria
 
 - [ ] The public listing in Spanish (Spain and Latin America), English and Brazilian Portuguese shows the
@@ -340,7 +338,7 @@ Needed from the owner, last 90 days unless noted:
 - [ ] No text or image offers the app in Spanish or Portuguese before that version is published; when it
       is, the marked line and the screenshots of that language are replaced.
 - [ ] Each language has at least 4 screenshots of 1080×1920 of the current interface with its captions.
-- [ ] No screenshot or feature graphic contains covers, characters or logos without a licence.
+- [ ] Covers appear in the screenshots only as part of the app's interface, and the feature graphic has none.
 - [ ] The Play Console baseline and the results of the 42 searches are saved before the change, and compared at
       8 weeks.
 - [ ] The in-app review has an agreed design, ready for its own implementation spec.
@@ -354,7 +352,21 @@ Needed from the owner, last 90 days unless noted:
 
 ## Plan
 
-Pending the owner's OK on the spec.
+| # | Step | Files | How it is checked | Criterion |
+|---|---|---|---|---|
+| 1 | Script that repeats the 42 searches, and its first result saved as the baseline | `scripts/store_rank.py`, `docs/store/` | It finds BaKalendar for "bakalendar" and reproduces the 42 searches | Baseline |
+| 2 | Owner sends the Play Console data; the baseline goes to knowledge | `docs/knowledge/store.md` | The seven items are there or marked as not available | Baseline |
+| 3 | Owner pastes the texts in Play Console and publishes them, with exact steps from Claude | none | The script reads the public listing in the four languages and compares it with this spec | Texts, lengths, true features, no translation promise |
+| 4 | Six screenshots per language and the feature graphic, shown to the owner before use | `docs/store/` | 1080×1920; current interface; covers only inside it | Images |
+| 5 | Owner uploads the images | none | The public listing shows the new images in each language | Images |
+| 6 | Spec for the in-app review and spec for the season website | `docs/specs/` | The owner's OK on each | Review design |
+| 7 | Repeat the searches at 2, 4 and 8 weeks, and compare Play Console at 8 | `docs/store/`, `docs/knowledge/store.md` | Results next to the baseline | Baseline |
+
+When spec 002 is published, the marked lines and the Spanish and Portuguese screenshots are replaced.
+
+Risks: Google may reject the images or, in the worst case, suspend the app; texts and images are therefore
+sent separately, so that a rejection of the images does not hold back the texts. The new title may not
+improve the position.
 
 ## Verification
 
