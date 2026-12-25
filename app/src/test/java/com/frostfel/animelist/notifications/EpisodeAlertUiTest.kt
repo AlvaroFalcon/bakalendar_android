@@ -11,6 +11,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import androidx.work.ListenableWorker
+import androidx.work.testing.TestListenableWorkerBuilder
 import com.frostfel.animelist.MainActivity
 import com.frostfel.animelist.R
 import com.frostfel.animelist.data.season.SeasonCacheStore
@@ -172,13 +174,27 @@ class EpisodeAlertUiTest {
 
     /** The whole path in the app: a system broadcast sets the alarm through Hilt. */
     @Test
-    fun aRestartSetsTheAlarmAgain() {
+    fun systemBroadcastsSetTheAlarmAgain() {
         star(1)
         val alarms = shadowOf(app.getSystemService(AlarmManager::class.java))
-        listOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED).forEach { action ->
+        listOf(
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
+        ).forEach { action ->
             alarms.scheduledAlarms.toList().forEach { it.operation?.let(app.getSystemService(AlarmManager::class.java)::cancel) }
             EpisodeAlertReceiver().onReceive(app, Intent(action))
             waitUntil { alarms.scheduledAlarms.size == 1 }
         }
+    }
+
+    @Test
+    fun theDailyCheckSetsTheAlarmAgain() {
+        star(1)
+        val result = runBlocking {
+            TestListenableWorkerBuilder<FavouritesAiringWorker>(app).build().doWork()
+        }
+        assertEquals(ListenableWorker.Result.success(), result)
+        assertEquals(1, shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.size)
     }
 }

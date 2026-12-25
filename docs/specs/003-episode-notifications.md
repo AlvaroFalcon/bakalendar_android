@@ -187,4 +187,11 @@ Risks:
 
 ## Verification
 
-Pending.
+On 2026-12-25 the independent `verifier` ran all checks (green) and passed every criterion except one:
+an unreleased series with a weekly slot but no full start date (2 of 439 upcoming titles) got an alert
+every week. It is fixed in `AnimeSchedule.kt` with a test, and the full checks were run again, green.
+
+- Pending: integrate spec 002 and add the Spanish and Portuguese texts.
+- Not covered by a test: that opening the app sets the alarm (`Application.kt`).
+- To test by the owner, because it depends on a real phone: the list under "What the owner tests on the
+  phone", above all the arrival times with the phone idle and after a restart.

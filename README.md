@@ -24,7 +24,10 @@ follows the Jikan v4 schema.
 - **Favorites**: star any anime. Favorites are kept even after their season ends.
 - **Weekly calendar**: Monday to Sunday, what airs each day at your local time, optionally
   only your favorites. Open it from the menu in the top right corner.
-- **Daily reminder**: a notification around 10:00 listing the favorites that air in the
+- **Episode alerts**: a notification when each favorite is scheduled to air in Japan (streaming
+  platforms may publish it later), on time if you allow alarms and reminders. Not available for
+  anime without a known broadcast time.
+- **Daily summary**: a silent notification around 10:00 with the favorites that air in the
   next 24 hours.
 - **Works offline**: the whole season is cached locally and refreshed every 12 hours or on
   pull-to-refresh; covers are cached too.
@@ -35,7 +38,7 @@ follows the Jikan v4 schema.
 - MVVM with AndroidX ViewModel, Hilt for dependency injection
 - Room as the single source of truth (Flow), refreshed by a `SeasonRefresher`
 - Retrofit + OkHttp + Gson for the API, Picasso for images
-- WorkManager for the daily notification
+- AlarmManager for the episode alerts, WorkManager for the daily summary
 - View-based UI with ViewBinding and Material Components
 - Tests: JUnit, Robolectric (UI, Room and migrations), MockWebServer
 
@@ -48,7 +51,7 @@ app/src/main/java/com/frostfel/animelist/
 ├── data/            API (Retrofit), Room database, DAOs, season refresh and caching
 ├── injection/       Hilt modules
 ├── model/           API/Room models and schedule logic (next episode, weekly calendar)
-├── notifications/   daily reminder (WorkManager) and notification permission
+├── notifications/   episode alerts (AlarmManager), daily summary (WorkManager), permissions
 └── views/           season list, anime detail and weekly calendar screens
 ```
 
