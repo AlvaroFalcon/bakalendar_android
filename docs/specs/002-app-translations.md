@@ -1,7 +1,7 @@
 # Spec 002: app texts in English, Spanish and Brazilian Portuguese
 
-Status: draft
-Owner OK on the spec: pending · Owner OK on the plan: pending
+Status: agreed
+Owner OK on the spec: 2026-12-25 · Owner OK on the plan: pending
 
 ## Problem
 
@@ -111,11 +111,9 @@ change in the Play form. No translation quality was measured for any option.
 - Anime titles stay as they come (*owner's starting idea, 2026-12-24*).
 - This spec owns the glossary and the tone for the store and feature sessions (*owner, 2026-12-24*).
 
-Pending from the owner, each with a recommended answer:
-
-1. Synopsis: open Google Translate rather than embedding ML Kit. Recommended: **yes**.
-2. The terms marked [D1] to [D10] in the glossary. Recommended: **the ones in the tables**.
-3. The new English texts and their translations. Recommended: **as in the table**.
+- The synopsis opens in Google Translate; ML Kit is not embedded (*owner, 2026-12-25*).
+- The glossary, with the terms marked [D1] to [D10], and the new English texts are approved as in the
+  tables (*owner, 2026-12-25*).
 
 ## Glossary and tone
 
@@ -444,6 +442,9 @@ In English they are shown as the API sends them, with the season capitalised as 
   users in Portugal read Brazilian Portuguese rather than English.
 - Dates, times and numbers follow the language of the texts: on a phone in French, everything is in
   English. Times follow the phone's 12 or 24-hour setting.
+- The countdown leaves out a second part that is zero ("2 days", not "2 days, 0 hours"). Besides
+  reading better, it avoids "0 hour" on phones in French, where Android applies French plural rules to
+  the English text.
 - The search keeps matching the title only, so its hint says so.
 - List cards keep the English synopsis: translating them would mean one tap per card.
 - The synopsis button appears only when the app is not shown in English and there is a synopsis.
@@ -477,7 +478,7 @@ In English they are shown as the API sends them, with the season capitalised as 
 How each one is tested:
 
 - **Missing translations**: Android Lint, already part of `scripts/check_all.sh`, with
-  `MissingTranslation`, `ExtraTranslation`, `MissingQuantity`, `StringFormatMatches`, `HardcodedText`
+  `MissingTranslation`, `ExtraTranslation`, `MissingQuantity`, `ImpliedQuantity`, `StringFormatMatches`, `HardcodedText`
   and `SetTextI18n` set as errors. Verified by removing one translation and seeing the check fail.
 - **API lists**: a unit test that goes through every known value and fails if one has no translation,
   plus one unknown value.
@@ -495,7 +496,28 @@ How each one is tested:
 
 ## Plan
 
-Pending: it is written after the owner's OK on this spec.
+Checked on 2026-12-25 in a throwaway copy of the project: the 64 existing tests pass; phones in `es-ES`,
+`es-MX` and `es-AR` load `values-es`, `pt-BR` and `pt-PT` load `values-pt`, and `fr-FR` stays in English;
+the build generates the language list for the selector; Lint also requires the plural form `many` in
+Spanish and Portuguese, which will repeat the text of `other`.
+
+| # | Step | Files | How it is checked | Criterion |
+|---|---|---|---|---|
+| 1 | New English texts, and text assembled in code moved to resources: countdown, "Related" description, star that says "Remove from favorites", notification | `values/strings.xml`, `AnimeSchedule.kt`, `RelatedAdapter.kt`, `AnimeRowBinder.kt`, `AnimeListAdapter.kt`, `FavouritesNotifier.kt` | New tests for the countdown (0, 1, 2), the star and the notification | English texts, counts, screen reader |
+| 2 | API values become labels only when shown, and the genre filter keeps the API value as its key | new `views/utils/ApiLabels.kt`, `SeasonAnimeFragment.kt`, `GenreListAdapter.kt`, `AnimeDetailFragment.kt`, `RelatedAdapter.kt`, `values/strings.xml` | A test over all 137 known values and an unknown one; the filter test with translated labels in step 4 | API values, filter, stored data |
+| 3 | Season, air dates, Japanese schedule, duration, dates and times rebuilt in the language of the texts and the phone's 12 or 24-hour setting | new `views/utils/DateTexts.kt`, `AnimeDetailFragment.kt`, `EpisodesAdapter.kt`, `CalendarActivity.kt`, `CalendarDayAdapter.kt`, `AnimeSchedule.kt`, `FavouritesNotifier.kt` | Tests with complete, partial and null dates, no schedule and each duration pattern | Dates without English |
+| 4 | Spanish and Portuguese, language selector, and Lint errors for missing or loose texts | new `values-es/strings.xml`, `values-pt/strings.xml`, `res/resources.properties`, `app/build.gradle` | Screen tests in `es`, `es-MX`, `pt-BR`, `pt-PT` and `fr`; removing one translation must make Lint fail | Languages, selector, missing translations |
+| 5 | Synopsis button: Google Translate, or its website when missing | `fragment_anime_detail.xml`, `AnimeDetailFragment.kt`, `AndroidManifest.xml` | Tests with and without the app installed, and in English | Synopsis button |
+| 6 | Full check and independent review, with images of the main screens in the three languages at 360 dp | knowledge files, this spec | `scripts/check_all.sh`, `verifier`, images in the chat | No text cut off, and all the rest |
+
+Risks:
+
+- **Spec 003 (episode notifications) changes the same notification code and adds texts.** This spec should
+  land first; 003 then adds its texts in the three languages, and Lint fails if it forgets one. If 003
+  lands first, its texts are translated here in step 4.
+- **Google Translate may not accept the text the way expected.** It can only be confirmed on a phone. If it
+  does not, the button always opens the website.
+- **Images made without a phone may not match a real one.** The owner's check on a phone decides.
 
 ## Verification
 
