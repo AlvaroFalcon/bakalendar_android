@@ -5,6 +5,8 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.frostfel.animelist.databinding.GenreListItemBinding
 import com.frostfel.animelist.model.GenericMalData
+import com.frostfel.animelist.views.utils.ApiLabels
+import com.frostfel.animelist.views.utils.apiLabel
 
 class GenreListAdapter: RecyclerView.Adapter<GenreListAdapter.ViewHolder>() {
     private val genreList = mutableListOf<GenericMalData>()
@@ -29,7 +31,7 @@ class GenreListAdapter: RecyclerView.Adapter<GenreListAdapter.ViewHolder>() {
 
     class ViewHolder(private val binding: GenreListItemBinding): RecyclerView.ViewHolder(binding.root) {
         fun bind(genericMalData: GenericMalData) {
-            binding.text.text = genericMalData.name
+            binding.text.text = binding.root.context.apiLabel(ApiLabels.TAGS, genericMalData.name)
         }
     }
 }

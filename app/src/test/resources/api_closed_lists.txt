@@ -1,0 +1,138 @@
+# Closed lists of the API, as it sends them: list|value. Source: Tenrai docs and /genres/anime, 2026-12-24.
+types|TV
+types|Movie
+types|OVA
+types|ONA
+types|Special
+types|TV Special
+types|Music
+types|CM
+types|PV
+types|Manga
+types|Light Novel
+types|Novel
+types|One-shot
+types|Doujinshi
+types|Manhwa
+types|Manhua
+statuses|Currently Airing
+statuses|Finished Airing
+statuses|Not yet aired
+seasons|winter
+seasons|spring
+seasons|summer
+seasons|fall
+sources|Original
+sources|Manga
+sources|4-koma manga
+sources|Web manga
+sources|Digital manga
+sources|Novel
+sources|Light novel
+sources|Web novel
+sources|Visual novel
+sources|Game
+sources|Card game
+sources|Book
+sources|Picture book
+sources|Radio
+sources|Music
+sources|Mixed media
+sources|Other
+sources|Unknown
+ratings|G - All Ages
+ratings|PG - Children
+ratings|PG-13 - Teens 13 or older
+ratings|R - 17+ (violence & profanity)
+ratings|R+ - Mild Nudity
+ratings|Rx - Hentai
+relations|Prequel
+relations|Sequel
+relations|Parent Story
+relations|Full Story
+relations|Side Story
+relations|Summary
+relations|Alternative Version
+relations|Alternative Setting
+relations|Spin-Off
+relations|Character
+relations|Adaptation
+relations|Other
+tags|Action
+tags|Adventure
+tags|Avant Garde
+tags|Award Winning
+tags|Boys Love
+tags|Comedy
+tags|Drama
+tags|Fantasy
+tags|Girls Love
+tags|Gourmet
+tags|Horror
+tags|Mystery
+tags|Romance
+tags|Sci-Fi
+tags|Slice of Life
+tags|Sports
+tags|Supernatural
+tags|Suspense
+tags|Ecchi
+tags|Erotica
+tags|Hentai
+tags|Adult Cast
+tags|Anthropomorphic
+tags|CGDCT
+tags|Childcare
+tags|Combat Sports
+tags|Crossdressing
+tags|Delinquents
+tags|Detective
+tags|Educational
+tags|Gag Humor
+tags|Gore
+tags|Harem
+tags|High Stakes Game
+tags|Historical
+tags|Idols (Female)
+tags|Idols (Male)
+tags|Isekai
+tags|Iyashikei
+tags|Love Polygon
+tags|Love Status Quo
+tags|Magical Sex Shift
+tags|Mahou Shoujo
+tags|Martial Arts
+tags|Mecha
+tags|Medical
+tags|Military
+tags|Music
+tags|Mythology
+tags|Organized Crime
+tags|Otaku Culture
+tags|Parody
+tags|Performing Arts
+tags|Pets
+tags|Psychological
+tags|Racing
+tags|Reincarnation
+tags|Reverse Harem
+tags|Samurai
+tags|School
+tags|Showbiz
+tags|Space
+tags|Strategy Game
+tags|Super Power
+tags|Survival
+tags|Team Sports
+tags|Time Travel
+tags|Urban Fantasy
+tags|Vampire
+tags|Video Game
+tags|Villainess
+tags|Visual Arts
+tags|Workplace
+tags|Josei
+tags|Kids
+tags|Seinen
+tags|Shoujo
+tags|Shounen
