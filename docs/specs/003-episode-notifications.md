@@ -127,6 +127,8 @@ Permission to be on time
 Daily summary and controls
 - [ ] The daily summary still arrives, without sound or pop-up, unless the user had changed its settings,
   which are respected.
+- [ ] The daily summary is always set for the next 10:00, also after a late run and for users whose time had
+  drifted. Android may still deliver it somewhat later (*added on 2027-01-02, owner's OK*).
 - [ ] The drawer has a "Notifications" entry that opens Android's settings for the app, where episode
   alerts and the daily summary can be turned off separately.
 - [ ] The detail of an unfinished favourite with no broadcast time says that there will be no alert.

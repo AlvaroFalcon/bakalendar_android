@@ -28,6 +28,7 @@ class FavouritesAiringWorker(
     }
 
     override suspend fun doWork(): Result {
+        FavouritesNotificationScheduler.scheduleNext(applicationContext)
         val deps = EntryPointAccessors.fromApplication(applicationContext, Dependencies::class.java)
         // Before refreshing, so that a finale missed while the phone was off is still announced.
         deps.episodeAlertScheduler().update()

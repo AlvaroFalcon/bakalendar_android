@@ -11,8 +11,14 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import androidx.work.Configuration
+import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ListenableWorker
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
 import androidx.work.testing.TestListenableWorkerBuilder
+import androidx.work.testing.WorkManagerTestInitHelper
 import com.frostfel.animelist.MainActivity
 import com.frostfel.animelist.R
 import com.frostfel.animelist.data.season.SeasonCacheStore
@@ -41,6 +47,10 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowAlarmManager
 import org.robolectric.shadows.ShadowDialog
+import java.time.Instant
+import java.time.LocalTime
+import java.time.ZoneId
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 @HiltAndroidTest
@@ -195,6 +205,34 @@ class EpisodeAlertUiTest {
             TestListenableWorkerBuilder<FavouritesAiringWorker>(app).build().doWork()
         }
         assertEquals(ListenableWorker.Result.success(), result)
+        val summary = WorkManager.getInstance(app)
+            .getWorkInfosForUniqueWork(FavouritesNotificationScheduler.WORK_NAME).get().single()
+        val next = Instant.ofEpochMilli(summary.nextScheduleTimeMillis).atZone(ZoneId.systemDefault())
+        assertEquals(LocalTime.of(10, 0), next.toLocalTime())
         assertEquals(1, shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.size)
+    }
+
+    /** WorkManager sets the next period when a run ends; the time set during the run must win. */
+    @Test
+    fun afterARealRunTheNextSummaryIsAtTenAgain() {
+        // The default mode of the test driver rewrites the next time; this one follows the clock.
+        WorkManagerTestInitHelper.initializeTestWorkManager(
+            app, Configuration.Builder().build(), WorkManagerTestInitHelper.ExecutorsMode.USE_TIME_BASED_SCHEDULING
+        )
+        val workManager = WorkManager.getInstance(app)
+        val summary = {
+            workManager.getWorkInfosForUniqueWork(FavouritesNotificationScheduler.WORK_NAME).get().single()
+        }
+        // As in version 1.8: the first run is due now, at whatever time it is.
+        val drifted = PeriodicWorkRequestBuilder<FavouritesAiringWorker>(1, TimeUnit.DAYS).build()
+        workManager.enqueueUniquePeriodicWork(
+            FavouritesNotificationScheduler.WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, drifted
+        ).result.get()
+
+        // A new generation means that the run has set the time; enqueued, that it has ended.
+        waitUntil { summary().let { it.generation > 0 && it.state == WorkInfo.State.ENQUEUED } }
+        val next = Instant.ofEpochMilli(summary().nextScheduleTimeMillis).atZone(ZoneId.systemDefault())
+        assertEquals(LocalTime.of(10, 0), next.toLocalTime())
+        assertTrue(next.toInstant().isAfter(Instant.now()))
     }
 }
