@@ -313,6 +313,7 @@ class AnimeDetailFragment : Fragment() {
         binding.nextEpisodeLabel.setTextColor(accent)
         binding.readMore.setTextColor(accent)
         binding.translate.setTextColor(accent)
+        binding.translate.iconTint = accentList
         binding.malButton.setTextColor(accent)
         binding.malButton.iconTint = accentList
         relatedAdapter.accent = accent

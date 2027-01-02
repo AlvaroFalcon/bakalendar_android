@@ -34,7 +34,7 @@
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
     </plurals>
-    <string name="next_episode_in">Next episode in %1$s</string>
+    <string name="next_episode_in">Next in %1$s</string>
     <string name="season_load_error">Couldn\'t load the season. Check your connection and try again.</string>
     <string name="detail_load_error">Couldn\'t load this anime. Check your connection and try again.</string>
     <string name="episodes_error">Couldn\'t load the episodes. Check your connection and try again.</string>

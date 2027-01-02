@@ -17,4 +17,4 @@ Before changing these files, read `docs/knowledge/product.md`.
 - Dates, times and numbers go through `TextFormats` (language of the texts, 12 or 24-hour setting), in the
   user's timezone, from the broadcast time in JST. `Locale.getDefault()` mixes languages on a phone in a
   language the app is not translated to.
-- Every screen works in light and dark (`app/src/main/res/values-night`).
+- The app is always light, also on a phone in dark mode: no `values-night`, no `DayNight` theme.

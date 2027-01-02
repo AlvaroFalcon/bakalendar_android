@@ -5,7 +5,7 @@
     android:viewportHeight="20">
   <path
       android:pathData="M10,10m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0"
-      android:fillColor="#7489F4"/>
+      android:fillColor="@color/primary_color"/>
   <path
       android:pathData="M6.625,6.625L13.375,13.375"
       android:strokeLineJoin="round"

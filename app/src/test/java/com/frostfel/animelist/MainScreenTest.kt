@@ -69,7 +69,7 @@ class MainScreenTest {
                 // The row shows the countdown to the next episode, bottom right.
                 val row = list.findViewHolderForAdapterPosition(0) as AnimeListAdapter.RowViewHolder
                 assertTrue(row.binding.nextEpisode.isVisible)
-                assertTrue(row.binding.nextEpisode.text.startsWith("Next episode in"))
+                assertTrue(row.binding.nextEpisode.text.startsWith("Next in"))
 
                 activity.findViewById<ImageButton>(R.id.displayModeButton).performClick()
                 waitUntil { list.findViewHolderForAdapterPosition(0) is AnimeListAdapter.CardViewHolder }
