@@ -12,7 +12,8 @@ YYYY-MM-DD*.
   `.github/workflows/signed_aab.yml`*). Uploading to Google Play is not automated.
 - The last run on `master` (2026-10-08) built and signed the bundle, then failed to create the GitHub
   release with "Bad credentials": the `GH_PAT` secret needs renewing (*CI run log, 2026-12-24*).
-- `versionCode` and `versionName` are in `app/build.gradle`; the last ones are 18 and 1.8 (*2026-12-24*).
+- `versionCode` and `versionName` are in `app/build.gradle`; the last ones published are 18 and 1.8, and the
+  next release is 19 and 1.9 (*2026-12-27*).
 
 - The bundle installs every language on every phone (`bundle.language.enableSplit = false`), and
   `localeFilters` keeps only en, es and pt, libraries included: a new language must be added there too
