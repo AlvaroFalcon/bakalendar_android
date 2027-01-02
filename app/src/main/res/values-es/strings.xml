@@ -49,8 +49,18 @@
         <item quantity="other">%d de tus favoritos tienen episodio nuevo en las próximas 24 horas</item>
     </plurals>
     <string name="notification_line">%1$s · %2$s</string>
-    <string name="notification_channel_name">Episodios nuevos de tus favoritos</string>
-    <string name="notification_channel_description">Aviso diario con los favoritos que se emiten en las próximas 24 horas</string>
+    <string name="notification_channel_name">Resumen diario</string>
+    <string name="notification_channel_description">Los favoritos que se emiten en las próximas 24 horas, una vez al día</string>
+    <string name="episode_channel_name">Avisos de episodios</string>
+    <string name="episode_channel_description">Un aviso cuando está prevista la emisión en Japón de cada favorito</string>
+    <string name="episode_alert_text">Previsto en la TV japonesa: %1$s (tu hora). Las plataformas pueden publicarlo más tarde.</string>
+    <string name="exact_alarm_title">Recibe los avisos a su hora</string>
+    <string name="exact_alarm_message">Android puede retrasar los avisos de tus favoritos. Para recibirlos a la hora prevista, permite las alarmas y los recordatorios de BaKalendar en la siguiente pantalla.</string>
+    <string name="exact_alarm_allow">Permitir</string>
+    <string name="exact_alarm_not_now">Ahora no</string>
+    <string name="menu_notifications">Notificaciones</string>
+    <string name="menu_exact_alarms">Avisos puntuales</string>
+    <string name="detail_no_alert">No se conoce la hora de emisión de este anime, así que no recibirás avisos de sus episodios.</string>
     <string name="calendar_title">Calendario semanal</string>
     <string name="calendar_favorites_only">Solo favoritos</string>
     <string name="calendar_empty_day">No se emite nada este día.</string>

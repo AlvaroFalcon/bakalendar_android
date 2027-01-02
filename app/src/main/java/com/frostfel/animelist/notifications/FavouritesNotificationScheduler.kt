@@ -8,6 +8,8 @@ import android.content.Intent
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import androidx.work.await
+import kotlinx.coroutines.flow.first
 import java.time.Duration
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -18,17 +20,33 @@ import java.util.concurrent.TimeUnit
  * reboots and app updates (the old AlarmManager alarm did not).
  */
 object FavouritesNotificationScheduler {
-    private const val WORK_NAME = "favourites_airing_daily"
+    internal const val WORK_NAME = "favourites_airing_daily"
     private val NOTIFY_AT: LocalTime = LocalTime.of(10, 0)
 
-    fun schedule(context: Context) {
-        FavouritesNotifier.createChannel(context)
+    suspend fun schedule(context: Context, now: ZonedDateTime = ZonedDateTime.now()) {
+        FavouritesNotifier.createChannels(context)
         cancelLegacyAlarm(context)
+        val scheduledFor = WorkManager.getInstance(context)
+            .getWorkInfosForUniqueWorkFlow(WORK_NAME).first()
+            .firstOrNull { !it.state.isFinished }?.nextScheduleTimeMillis
+        // Today's summary is late and about to run: moving it would skip it. It sets the next one.
+        if (scheduledFor != null && scheduledFor <= now.toInstant().toEpochMilli()) return
+        scheduleNext(context, now)
+    }
+
+    /**
+     * Sets the next summary for the next 10:00. WorkManager counts each period from the end of the
+     * previous run, so without this every delay would add up and the time would drift. It waits until
+     * the time is saved: a run that ended first would leave its own.
+     */
+    suspend fun scheduleNext(context: Context, now: ZonedDateTime = ZonedDateTime.now()) {
+        val next = now.plus(delayUntilNext(NOTIFY_AT, now))
         val request = PeriodicWorkRequestBuilder<FavouritesAiringWorker>(1, TimeUnit.DAYS)
-            .setInitialDelay(delayUntilNext(NOTIFY_AT, ZonedDateTime.now()).toMillis(), TimeUnit.MILLISECONDS)
+            .setNextScheduleTimeOverride(next.toInstant().toEpochMilli())
             .build()
         WorkManager.getInstance(context)
-            .enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
+            .enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
+            .await()
     }
 
     internal fun delayUntilNext(time: LocalTime, now: ZonedDateTime): Duration {

@@ -220,7 +220,7 @@ class LocalizedScreensTest {
         val soon = ZonedDateTime.now().plusDays(1).withHour(18).withMinute(5)
         FavouritesNotifier.notify(context, titles.mapIndexed { i, it -> UpcomingEpisode(Fixtures.anime(i, it), soon) })
         val manager = context.getSystemService(NotificationManager::class.java)
-        assertEquals("Episodios nuevos de tus favoritos", manager.getNotificationChannel(FavouritesNotifier.CHANNEL_ID).name)
+        assertEquals("Resumen diario", manager.getNotificationChannel(FavouritesNotifier.CHANNEL_ID).name)
         return shadowOf(manager).allNotifications.single()
     }
 
@@ -239,6 +239,21 @@ class LocalizedScreensTest {
         assertEquals("Nuevos episodios en camino", shown.text(Notification.EXTRA_TITLE))
         assertEquals(
             "2 de tus favoritos tienen episodio nuevo en las próximas 24 horas", shown.text(Notification.EXTRA_TEXT)
+        )
+    }
+
+    @Test
+    fun episodeAlert() {
+        val context = TestLocale.set("es-rES")
+        shadowOf(context as android.app.Application).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
+        val airsAt = ZonedDateTime.now()
+        FavouritesNotifier.notifyEpisode(context, UpcomingEpisode(Fixtures.anime(1, "Frieren"), airsAt))
+        val shown = shadowOf(context.getSystemService(NotificationManager::class.java)).allNotifications.single()
+        val time = FavouritesNotifier.formatAiringTime(context, airsAt)
+        assertEquals("Frieren", shown.text(Notification.EXTRA_TITLE))
+        assertEquals(
+            "Previsto en la TV japonesa: $time (tu hora). Las plataformas pueden publicarlo más tarde.",
+            shown.text(Notification.EXTRA_TEXT)
         )
     }
 }

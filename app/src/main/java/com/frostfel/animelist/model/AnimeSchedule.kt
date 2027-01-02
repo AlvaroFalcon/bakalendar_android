@@ -9,20 +9,31 @@ import java.time.LocalDate
 import java.time.ZonedDateTime
 
 private const val STATUS_FINISHED = "Finished Airing"
+private const val STATUS_NOT_STARTED = "Not yet aired"
 
 /** When the next episode airs, or null if it is unknown or the series has finished. */
 fun Anime.nextEpisodeAt(now: ZonedDateTime = ZonedDateTime.now()): ZonedDateTime? {
-    if (status == STATUS_FINISHED) return null
-    return broadcast.nextAiringAfter(now, notBefore = startDate())
+    if (status == STATUS_FINISHED || hasUnknownPremiere()) return null
+    val next = broadcast.nextAiringAfter(now, notBefore = aired.prop?.from.toLocalDate()) ?: return null
+    // The API keeps a series as airing for a while after its last episode.
+    val lastDay = aired.prop?.to.toLocalDate()
+    return next.takeIf { lastDay == null || !it.toLocalDate().isAfter(lastDay) }
 }
+
+/** The series has not finished, but its weekly day and time are unknown (usual in web releases). */
+fun Anime.hasUnknownSchedule(now: ZonedDateTime = ZonedDateTime.now()): Boolean =
+    status != STATUS_FINISHED && (hasUnknownPremiere() || broadcast.nextAiringAfter(now) == null)
+
+/** E.g. "Oct 2027": the weekly slot may be announced, but not the day it starts. */
+private fun Anime.hasUnknownPremiere(): Boolean =
+    status == STATUS_NOT_STARTED && aired.prop?.from.toLocalDate() == null
 
 /** Next episode time if it airs within [window] from [now]. */
 fun Anime.nextEpisodeWithin(now: ZonedDateTime, window: Duration): ZonedDateTime? =
     nextEpisodeAt(now)?.takeIf { Duration.between(now, it) <= window }
 
-private fun Anime.startDate(): LocalDate? {
-    val from = aired.prop?.from ?: return null
-    val (year, month, day) = Triple(from.year ?: return null, from.month ?: return null, from.day ?: return null)
+private fun AiredPropDetail?.toLocalDate(): LocalDate? {
+    val (day, month, year) = Triple(this?.day ?: return null, month ?: return null, year ?: return null)
     return runCatching { LocalDate.of(year, month, day) }.getOrNull()
 }
 

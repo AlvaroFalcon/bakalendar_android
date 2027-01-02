@@ -33,13 +33,14 @@ may already be solved, and the counts are approximate.
 ## Gaps in the app
 - The interface is in English, Spanish and Brazilian Portuguese since spec 002; synopses are in English
   and open in Google Translate (*verified in the code, 2026-12-25*).
-- There is one daily notification at 10:00, not one per episode; only the current season is shown;
-  there is no widget, sharing or in-app review (*verified in the code, 2026-12-24*).
+- Only the current season is shown; there is no widget, sharing or in-app review (*verified in the
+  code, 2026-12-24*).
 
-## Proposed order (not decided)
-- Language, then per-episode notification, widget, upcoming and past seasons, statuses and watched
-  episodes, share "my season" as an image (*proposed on 2026-12-24; the owner reviews each one as a
-  spec*).
+## Order of the app features
+- Per-episode notification, widget, statuses and watched episodes, upcoming and past seasons, share "my
+  season" as an image. Statuses go before seasons unless they slip past February, because the upcoming
+  season matters again in mid-March (*owner decision on 2026-12-25*). Language advances in parallel, in
+  its own session. Each feature still gets its own spec.
 
 ## Decisions
 - Work advances in separate sessions per area (store, texts, app features), each starting with a

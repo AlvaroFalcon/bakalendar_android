@@ -11,4 +11,15 @@
             android:icon="@drawable/ic_calendar"
             android:title="@string/menu_calendar" />
     </group>
+    <group android:id="@+id/menu_settings_group">
+        <item
+            android:id="@+id/menu_notifications"
+            android:icon="@drawable/ic_notifications"
+            android:title="@string/menu_notifications" />
+        <item
+            android:id="@+id/menu_exact_alarms"
+            android:icon="@drawable/ic_schedule"
+            android:title="@string/menu_exact_alarms"
+            android:visible="false" />
+    </group>
 </menu>

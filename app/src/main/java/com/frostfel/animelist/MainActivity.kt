@@ -2,6 +2,7 @@ package com.frostfel.animelist
 
 import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -14,6 +15,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.lifecycleScope
 import com.frostfel.animelist.databinding.ActivityMainBinding
 import com.frostfel.animelist.model.AnimeWithPreferences
+import com.frostfel.animelist.notifications.ExactAlarmAccess
 import com.frostfel.animelist.notifications.NotificationPermissionRequest
 import com.frostfel.animelist.pager.AnimeListPagerAdapter
 import com.frostfel.animelist.views.anime_detail.AnimeDetailActivity
@@ -62,8 +64,10 @@ class MainActivity : AppCompatActivity(), AnimeListNavigation {
         binding.menuButton.setOnClickListener { drawer.openDrawer(GravityCompat.END) }
         binding.navigationView.setNavigationItemSelectedListener { item ->
             drawer.closeDrawer(GravityCompat.END)
-            if (item.itemId == R.id.menu_calendar) {
-                startActivity(Intent(this, CalendarActivity::class.java))
+            when (item.itemId) {
+                R.id.menu_calendar -> startActivity(Intent(this, CalendarActivity::class.java))
+                R.id.menu_notifications -> openNotificationSettings()
+                R.id.menu_exact_alarms -> ExactAlarmAccess.openSettings(this)
             }
             item.itemId == R.id.menu_season
         }
@@ -87,6 +91,15 @@ class MainActivity : AppCompatActivity(), AnimeListNavigation {
         super.onResume()
         hideSystemUI()
         binding.navigationView.setCheckedItem(R.id.menu_season)
+        binding.navigationView.menu.findItem(R.id.menu_exact_alarms).isVisible = !ExactAlarmAccess.isGranted(this)
+    }
+
+    /** Android's own screen, with one switch for episode alerts and another for the summary. */
+    private fun openNotificationSettings() {
+        startActivity(
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        )
     }
 
     private fun hideSystemUI() {

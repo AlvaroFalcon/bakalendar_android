@@ -81,4 +81,27 @@ class AnimeScheduleTest {
         assertEquals(jst(9, 23), anime.nextEpisodeWithin(jst(9, 12), Duration.ofHours(24)))
         assertNull(anime.nextEpisodeWithin(jst(7, 12), Duration.ofHours(24)))
     }
+
+    @Test
+    fun nothingAfterTheLastEpisodeEvenIfStillMarkedAsAiring() {
+        val anime = Fixtures.airing.copy(
+            broadcast = fridays2300,
+            status = "Currently Airing",
+            aired = Aired(null, null, AiredProp(AiredPropDetail(2, 10, 2026), AiredPropDetail(9, 10, 2026), null))
+        )
+        assertEquals(jst(9, 23), anime.nextEpisodeAt(jst(9, 12)))
+        assertNull(anime.nextEpisodeAt(jst(9, 23, 30)))
+    }
+
+    @Test
+    fun noNextEpisodeUntilThePremiereHasAFullDate() {
+        val anime = Fixtures.airing.copy(
+            broadcast = fridays2300,
+            status = "Not yet aired",
+            aired = Aired(null, null, AiredProp(AiredPropDetail(null, 10, 2027), null, null))
+        )
+        assertNull(anime.nextEpisodeAt(jst(9, 12)))
+        assertEquals(true, anime.hasUnknownSchedule(jst(9, 12)))
+        assertEquals(false, anime.copy(status = "Currently Airing").hasUnknownSchedule(jst(9, 12)))
+    }
 }

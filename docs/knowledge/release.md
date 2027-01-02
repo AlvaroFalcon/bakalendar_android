@@ -40,3 +40,10 @@ settingsEvaluated { s ->
 }
 allprojects { tasks.withType(Test).configureEach { systemProperty 'robolectric.dependency.repo.url', M } }
 ```
+
+## Background work
+- WorkManager counts each period of a periodic job from the end of the previous run, so delays add up:
+  the daily summary of 1.8, set for 10:00, arrived at 0:27 on the owner's phone. The time is now set again
+  on every run with `setNextScheduleTimeOverride` (*user feedback on 2027-01-02, and WorkManager 2.9.1
+  sources*).
+- An episode alert arrived on the minute (0:30) on the owner's Samsung, with Do Not Disturb on (*measured on 2027-01-02*).
