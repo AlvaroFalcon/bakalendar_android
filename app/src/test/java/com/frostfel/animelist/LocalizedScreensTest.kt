@@ -116,27 +116,27 @@ class LocalizedScreensTest {
 
     @Test
     fun mainInSpain() = checkMain(
-        "es-rES", "Buscar por título", "Calendario semanal", "Próximo episodio en", "Comedia", "Quitar de favoritos"
+        "es-rES", "Buscar por título", "Calendario semanal", "Próximo en", "Comedia", "Quitar de favoritos"
     )
 
     @Test
     fun mainInMexico() = checkMain(
-        "es-rMX", "Buscar por título", "Calendario semanal", "Próximo episodio en", "Comedia", "Quitar de favoritos"
+        "es-rMX", "Buscar por título", "Calendario semanal", "Próximo en", "Comedia", "Quitar de favoritos"
     )
 
     @Test
     fun mainInBrazil() = checkMain(
-        "pt-rBR", "Buscar por título", "Calendário semanal", "Próximo episódio em", "Comédia", "Remover dos favoritos"
+        "pt-rBR", "Buscar por título", "Calendário semanal", "Próximo em", "Comédia", "Remover dos favoritos"
     )
 
     @Test
     fun mainInPortugal() = checkMain(
-        "pt-rPT", "Buscar por título", "Calendário semanal", "Próximo episódio em", "Comédia", "Remover dos favoritos"
+        "pt-rPT", "Buscar por título", "Calendário semanal", "Próximo em", "Comédia", "Remover dos favoritos"
     )
 
     @Test
     fun mainInFranceIsInEnglish() = checkMain(
-        "fr-rFR", "Search by title", "Weekly calendar", "Next episode in", "Comedy", "Remove from favorites"
+        "fr-rFR", "Search by title", "Weekly calendar", "Next in", "Comedy", "Remove from favorites"
     )
 
     private fun detail(qualifier: String, check: (Activity) -> Unit) {
@@ -174,7 +174,7 @@ class LocalizedScreensTest {
     @Test
     fun detailInFrenchIsInEnglishWithoutTranslation() = detail("fr-rFR") { activity ->
         assertEquals(listOf("8.65", "#90", "TV", "12 episodes", "Fall 2026"), activity.stats())
-        assertEquals("Currently Airing", activity.info()["Status"])
+        assertEquals("Currently airing", activity.info()["Status"])
         assertFalse(activity.findViewById<View>(R.id.translate).isVisible)
     }
 

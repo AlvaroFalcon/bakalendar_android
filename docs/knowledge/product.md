@@ -43,5 +43,10 @@ may already be solved, and the counts are approximate.
   its own session. Each feature still gets its own spec.
 
 ## Decisions
+- The app is always light, also on a phone in dark mode. The screens have fixed light colours, so the
+  filters and "Where to watch" panels showed black text on dark grey (contrast 1.7). A real dark mode would
+  be its own feature (*owner decision on 2027-01-02*).
+- The blue of texts and buttons is `#4A5FD0`, 5.5 to 1 against white; the earlier `#7489F4` reached 3.2
+  (*measured, owner decision on 2027-01-02*). White on the orange background is 1.9 and stays as it is for now.
 - Work advances in separate sessions per area (store, texts, app features), each starting with a
   proposal the owner reviews (*owner decision on 2026-12-24*).

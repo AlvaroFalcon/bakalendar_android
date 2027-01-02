@@ -114,6 +114,9 @@ change in the Play form. No translation quality was measured for any option.
 - The synopsis opens in Google Translate; ML Kit is not embedded (*owner, 2026-12-25*).
 - The glossary, with the terms marked [D1] to [D10], and the new English texts are approved as in the
   tables (*owner, 2026-12-25*).
+- After a review of the screens: shorter countdown in lists, "(tu hora)" as in the alerts, "Avisos a su
+  hora" instead of "Avisos puntuales" (which also means "occasional"), and English types, statuses and
+  relations with only the first word capitalised (the tables keep the API value) (*owner, 2027-01-02*).
 
 ## Glossary and tone
 
@@ -168,8 +171,8 @@ change in the Play form. No translation quality was measured for any option.
 | `airing_hours.other` | %d hours | = | %d horas | %d horas |
 | `airing_minutes.one` | %d minute | = | %d minuto | %d minuto |
 | `airing_minutes.other` | %d minutes | = | %d minutos | %d minutos |
-| `one_value_airing` | Next Episode in %1$s | **Next episode in %1$s** | Próximo episodio en %1$s | Próximo episódio em %1$s |
-| `two_values_airing` | Next episode in %1$s, %2$s | = | Próximo episodio en %1$s y %2$s | Próximo episódio em %1$s e %2$s |
+| `one_value_airing` | Next Episode in %1$s | **Next in %1$s** | Próximo en %1$s | Próximo em %1$s |
+| `two_values_airing` | Next episode in %1$s, %2$s | **Next in %1$s, %2$s** | Próximo en %1$s y %2$s | Próximo em %1$s e %2$s |
 | `season_load_error` | Couldn't load this season. Check your connection and try again. | **Couldn't load the season. Check your connection and try again.** | No se pudo cargar la temporada. Revisa tu conexión e inténtalo de nuevo. | Não foi possível carregar a temporada. Verifique sua conexão e tente de novo. |
 | `detail_load_error` | Couldn't load this anime. Check your connection and try again. | = | No se pudo cargar este anime. Revisa tu conexión e inténtalo de nuevo. | Não foi possível carregar este anime. Verifique sua conexão e tente de novo. |
 | `episodes_error` | Couldn't load the episodes. Check your connection and try again. | = | No se pudieron cargar los episodios. Revisa tu conexión e inténtalo de nuevo. | Não foi possível carregar os episódios. Verifique sua conexão e tente de novo. |
@@ -193,7 +196,7 @@ change in the Play form. No translation quality was measured for any option.
 | `detail_tab_episodes` | Episodes | = | Episodios | Episódios |
 | `detail_next_episode` | Next episode | = | Próximo episodio | Próximo episódio |
 | `detail_starts` | Premieres | = | Estreno | Estreia |
-| `detail_when_local` | %1$s · %2$s your time | **%1$s · %2$s (your time)** | %1$s · %2$s (hora local) | %1$s · %2$s (horário local) |
+| `detail_when_local` | %1$s · %2$s your time | **%1$s · %2$s (your time)** | %1$s · %2$s (tu hora) | %1$s · %2$s (seu horário) |
 | `detail_synopsis` | Synopsis | = | Sinopsis | Sinopse |
 | `detail_no_synopsis` | No synopsis yet. | = | Aún no hay sinopsis. | Ainda não há sinopse. |
 | `detail_read_more` | Read more | = | Leer más | Ler mais |
@@ -254,7 +257,8 @@ New texts:
 
 ### API values
 
-In English they are shown as the API sends them, with the season capitalised as today.
+In English they are shown as the API sends them, with the season capitalised as today and only the first
+word of types, statuses and relations capitalised.
 
 **Type (`type`, and `media_type` of related entries)**
 

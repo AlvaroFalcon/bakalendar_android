@@ -1,6 +1,7 @@
-<resources>
-    <!-- Base application theme. -->
-    <style name="Theme.Bakalendar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Always light: the screens have light backgrounds and dark texts of their own. -->
+    <style name="Theme.Bakalendar" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
         <!-- Primary brand color. -->
         <item name="android:windowActivityTransitions">true</item>
         <item name="android:windowContentTransitions">true</item>
@@ -14,7 +15,7 @@
         <item name="android:windowBackground">@color/main_background</item>
         <!-- Status bar color. -->
         <item name="android:statusBarColor" >?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+        <item name="textAppearanceButton">@style/ButtonTextAppearance</item>
     </style>
     <!-- Translucent so the list shows through while the detail is dragged down to close. -->
     <style name="Theme.Bakalendar.Detail">
@@ -38,6 +39,14 @@
         <item name="android:textColor">@color/black</item>
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Looks like a link, aligned with the text above, with a 48dp touch area. -->
+    <style name="DetailTextLink" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
     </style>
 
     <style name="Searching" parent="TextAppearance.AppCompat.Caption">
@@ -79,6 +88,12 @@
         <item name="android:textColor">@color/textInputLayoutHint</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ButtonTextAppearance" parent="TextAppearance.MaterialComponents.Button">
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.02</item>
     </style>
 
     <style name="TabTextAppearance" parent="TextAppearance.Design.Tab">

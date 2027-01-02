@@ -55,7 +55,7 @@ fun countdownText(context: Context, now: ZonedDateTime, next: ZonedDateTime): St
     }
 }
 
-/** "Next episode in 2 days, 3 hours", or the weekly slot in Japan when no episode is expected. */
+/** "Next in 2 days, 3 hours", or the weekly slot in Japan when no episode is expected. */
 fun Anime.getNextBroadcastString(context: Context, now: ZonedDateTime = ZonedDateTime.now()): String {
     val next = nextEpisodeAt(now) ?: return context.broadcastText(broadcast).orEmpty()
     return context.getString(R.string.next_episode_in, countdownText(context, now, next))

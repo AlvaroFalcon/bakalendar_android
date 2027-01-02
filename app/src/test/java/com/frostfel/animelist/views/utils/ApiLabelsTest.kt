@@ -28,11 +28,17 @@ class ApiLabelsTest {
         assertTrue("without a label: $missing", missing.isEmpty())
     }
 
+    /** As the API sends it, but types, statuses and relations only capitalise the first word. */
     @Test
     fun englishShowsTheApiValue() {
         val context = TestLocale.set("en-rUS")
         apiValues.forEach { (list, value) ->
-            assertEquals(value.replaceFirstChar { it.uppercase() }, context.apiLabel(lists.getValue(list), value))
+            val capitalised = value.replaceFirstChar { it.uppercase() }
+            val expected = if (list in setOf("types", "statuses", "relations")) {
+                val firstWord = capitalised.takeWhile { it != ' ' && it != '-' }
+                firstWord + capitalised.drop(firstWord.length).lowercase()
+            } else capitalised
+            assertEquals(expected, context.apiLabel(lists.getValue(list), value))
         }
     }
 

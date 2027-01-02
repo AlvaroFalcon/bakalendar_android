@@ -35,7 +35,7 @@
         <item quantity="many">%d minutos</item>
         <item quantity="other">%d minutos</item>
     </plurals>
-    <string name="next_episode_in">Próximo episodio en %1$s</string>
+    <string name="next_episode_in">Próximo en %1$s</string>
     <string name="season_load_error">No se pudo cargar la temporada. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="detail_load_error">No se pudo cargar este anime. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="episodes_error">No se pudieron cargar los episodios. Revisa tu conexión e inténtalo de nuevo.</string>
@@ -59,7 +59,7 @@
     <string name="exact_alarm_allow">Permitir</string>
     <string name="exact_alarm_not_now">Ahora no</string>
     <string name="menu_notifications">Notificaciones</string>
-    <string name="menu_exact_alarms">Avisos puntuales</string>
+    <string name="menu_exact_alarms">Avisos a su hora</string>
     <string name="detail_no_alert">No se conoce la hora de emisión de este anime, así que no recibirás avisos de sus episodios.</string>
     <string name="calendar_title">Calendario semanal</string>
     <string name="calendar_favorites_only">Solo favoritos</string>
@@ -73,7 +73,7 @@
     <string name="detail_tab_episodes">Episodios</string>
     <string name="detail_next_episode">Próximo episodio</string>
     <string name="detail_starts">Estreno</string>
-    <string name="detail_when_local">%1$s · %2$s (hora local)</string>
+    <string name="detail_when_local">%1$s · %2$s (tu hora)</string>
     <string name="detail_synopsis">Sinopsis</string>
     <string name="detail_no_synopsis">Aún no hay sinopsis.</string>
     <string name="detail_read_more">Leer más</string>

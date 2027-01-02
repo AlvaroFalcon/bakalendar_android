@@ -256,28 +256,23 @@
                 android:textColor="@color/black"
                 android:textSize="15sp" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/readMore"
+                style="@style/DetailTextLink"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="?attr/selectableItemBackground"
-                android:paddingVertical="4dp"
-                android:text="@string/detail_read_more"
-                android:textColor="@color/primary_color"
-                android:textStyle="bold" />
+                android:text="@string/detail_read_more" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/translate"
+                style="@style/DetailTextLink"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="?attr/selectableItemBackground"
-                android:paddingVertical="4dp"
                 android:text="@string/synopsis_translate"
-                android:textColor="@color/primary_color"
-                android:textStyle="bold"
                 android:visibility="gone"
+                app:icon="@drawable/ic_open_in_new"
+                app:iconGravity="textEnd"
+                app:iconSize="18dp"
                 tools:visibility="visible" />
 
             <TextView
